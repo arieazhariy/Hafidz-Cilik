@@ -1,0 +1,3395 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-accent="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HafizCilik — Murojaah Hafalan Al-Qur'an Anak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f3faf7;
+      --bg-card: #ffffff;
+      --bg-soft: #e6f5ee;
+      --bg-input: #f8fcfa;
+      --text-main: #163029;
+      --text-muted: #557068;
+      --border: #d4e8df;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-light: #d1fae5;
+      --secondary: #f59e0b;
+      --secondary-light: #fef3c7;
+      --danger: #ef4444;
+      --danger-light: #fee2e2;
+      --info: #3b82f6;
+      --info-light: #dbeafe;
+      --shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.12), 0 4px 10px -4px rgba(0, 0, 0, 0.05);
+      --radius: 22px;
+      --arabic-size: 30px;
+      --base-font: 15px;
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #0e1916;
+      --bg-card: #162621;
+      --bg-soft: #1e332c;
+      --bg-input: #111f1b;
+      --text-main: #ecfdf5;
+      --text-muted: #98b5ac;
+      --border: #264038;
+      --primary-light: rgba(16, 185, 129, 0.18);
+      --secondary-light: rgba(245, 158, 11, 0.18);
+      --danger-light: rgba(239, 68, 68, 0.18);
+      --info-light: rgba(59, 130, 246, 0.18);
+      --shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-accent="sky"] {
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --primary-light: rgba(14, 165, 233, 0.16);
+    }
+    [data-accent="amber"] {
+      --primary: #f59e0b;
+      --primary-dark: #d97706;
+      --primary-light: rgba(245, 158, 11, 0.18);
+    }
+    [data-accent="violet"] {
+      --primary: #8b5cf6;
+      --primary-dark: #7c3aed;
+      --primary-light: rgba(139, 92, 246, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: var(--base-font);
+      font-weight: 500;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.62;
+      letter-spacing: 0.01em;
+      padding-bottom: 92px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .brand-font, .card-title, .app-title {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      margin: 0;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri Quran', 'Amiri', serif;
+      font-size: var(--arabic-size);
+      line-height: 2.25;
+      direction: rtl;
+      text-align: right;
+      word-spacing: 3px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+    }
+
+    /* Top Header (Tanpa maskot di pojok kiri atas sesuai permintaan) */
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .app-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+    .app-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.2px;
+    }
+    .app-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .stats-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 16px;
+      font-family: 'Plus Jakarta Sans', 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, background 0.2s ease;
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: #fff;
+    }
+    .btn-soft {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      border-radius: 11px;
+    }
+    .btn-block {
+      width: 100%;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    /* Mascot Hero on Main Screen */
+    .hero-mascot-card {
+      background: linear-gradient(135deg, var(--primary-light), var(--bg-card));
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .mascot-avatar-box {
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+    }
+    .mascot-avatar-box:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+    .mascot-bounce {
+      animation: bouncePop 0.45s ease;
+    }
+    @keyframes bouncePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.13) rotate(4deg); }
+      75% { transform: scale(0.96) rotate(-2deg); }
+      100% { transform: scale(1); }
+    }
+    .speech-bubble {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-top: 6px;
+      position: relative;
+    }
+
+    /* Ayah Card */
+    .ayah-box {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .ayah-box.playing {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .ayah-box.memorized {
+      border-left: 5px solid var(--primary);
+    }
+    .ayah-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ayah-num-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .translation-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Tajwid Chips */
+    .tajwid-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .tajwid-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--secondary-light);
+      color: var(--text-main);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    /* Tabs */
+    .tab-section {
+      display: none;
+    }
+    .tab-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 50;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.06);
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.18s;
+      min-width: 60px;
+    }
+    .nav-item .nav-icon {
+      font-size: 1.25rem;
+    }
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    [data-theme="dark"] .nav-item.active {
+      color: var(--primary);
+    }
+
+    /* Setoran Studio */
+    .studio-box {
+      background: var(--bg-soft);
+      border: 1.5px dashed var(--primary);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      margin: 14px 0;
+    }
+    .mic-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.9rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .mic-btn.recording {
+      background: var(--danger);
+      animation: pulseMic 1.1s infinite;
+    }
+    @keyframes pulseMic {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+      70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .waveform-bars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 32px;
+      margin: 10px 0;
+    }
+    .wave-bar {
+      width: 5px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: height 0.1s ease;
+    }
+
+    .ayah-score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .ayah-score-cell {
+      border: 1.5px solid var(--border);
+      background: var(--bg-input);
+      border-radius: 12px;
+      padding: 7px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .ayah-score-cell.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-light);
+    }
+    .ayah-score-cell.scored-high {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .ayah-score-cell.scored-mid {
+      background: var(--secondary-light);
+      border-color: var(--secondary);
+    }
+    .ayah-score-cell.scored-low {
+      background: var(--danger-light);
+      border-color: var(--danger);
+    }
+
+    /* Word Tiles for Game */
+    .word-bank, .word-answer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      direction: rtl;
+      min-height: 54px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1.5px dashed var(--border);
+      background: var(--bg-input);
+      margin-bottom: 10px;
+    }
+    .word-tile {
+      font-family: 'Amiri Quran', 'Amiri', serif;
+      font-size: 1.45rem;
+      background: var(--bg-card);
+      border: 1.5px solid var(--primary);
+      color: var(--text-main);
+      padding: 4px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Modals & License Gate */
+    .overlay-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 18, 0.76);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .overlay-modal.open {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 500px;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-success { background: var(--primary-light); color: var(--primary-dark); }
+    [data-theme="dark"] .badge-success { color: var(--primary); }
+    .badge-warn { background: var(--secondary-light); color: #b45309; }
+    [data-theme="dark"] .badge-warn { color: #fbbf24; }
+    .badge-danger { background: var(--danger-light); color: var(--danger); }
+
+    .progress-track {
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #163029;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .blur-ayah {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.25s;
+      cursor: pointer;
+    }
+    .blur-ayah.revealed {
+      filter: none;
+    }
+
+    code.block-code {
+      display: block;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.76rem;
+      font-family: monospace;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    /* Mini Ayah Dots & Daily Goal / Challenge Cards */
+    .ayah-dots-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .ayah-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .ayah-dot.done {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      transform: scale(1.05);
+    }
+    .daily-goal-strip {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .challenge-banner {
+      background: linear-gradient(120deg, var(--secondary-light), var(--bg-card));
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.focus-reading-mode .secondary-reading-control {
+      display: none !important;
+    }
+    .parent-eval-drawer {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .achievement-card {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 11px;
+      text-align: center;
+    }
+    .achievement-card.unlocked {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .achievement-card.locked {
+      opacity: 0.58;
+    }
+    #confettiOverlayCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 150;
+      display: none;
+    }
+
+  </style>
+  <meta name="theme-color" content="#10b981" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HafizCilik" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+</head>
+<body>
+
+<canvas id="confettiOverlayCanvas"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <!-- TOP BAR (Bersih tanpa maskot di pojok kiri atas) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="app-title-wrap">
+        <div class="app-title">HafizCilik</div>
+        <div class="app-sub" id="headerChildGreeting">Semangat Murojaah Hari Ini!</div>
+      </div>
+      <div class="stats-pill-group">
+        <div class="stat-pill" title="Total Bintang">⭐ <span id="topStars">0</span></div>
+        <div class="stat-pill" title="Total XP">⚡ <span id="topXp">0</span> XP</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: MUROJAAH ==================== -->
+    <section id="tab-murojaah" class="tab-section active">
+      <!-- Target Harian, Streak & Tantangan Hafalan Cepat -->
+      <div class="daily-goal-strip">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:0.9rem;">🎯 Target Harian Murojaah</strong>
+            <span class="badge badge-warn" style="margin-left:6px;" id="streakBadge">🔥 0 Hari</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <select id="dailyTargetMinutesSelect" style="width:auto; padding:4px 8px; font-size:0.78rem; border-radius:10px;" onchange="changeDailyTargetMinutes()">
+              <option value="5">Target 5 Menit</option>
+              <option value="10" selected>Target 10 Menit</option>
+              <option value="15">Target 15 Menit</option>
+            </select>
+            <button class="btn btn-soft btn-sm" id="focusModeToggleBtn" onclick="toggleReadingFocusMode()">🧘 Mode Fokus</button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-top:6px;">
+          <span id="dailyMinutesProgressText">0 / 10 menit hari ini</span>
+          <span id="dailyGoalStatusText">Ayo mulai murojaah!</span>
+        </div>
+        <div class="progress-track" style="margin:6px 0 0;">
+          <div class="progress-fill" id="dailyMinutesProgressBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="challenge-banner" id="flashChallengeCard">
+        <div style="flex:1; min-width:200px;">
+          <div style="font-size:0.74rem; font-weight:800; color:var(--primary-dark);">⚡ TANTANGAN HAFALAN CEPAT (+25 XP)</div>
+          <div style="font-size:0.84rem; font-weight:700; margin-top:2px;" id="flashChallengeText">Membaca 1 rentang ayat lalu tandai hafal atau setoran!</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-soft btn-sm" onclick="cycleFlashChallenge()">🔀 Ganti</button>
+          <button class="btn btn-secondary btn-sm" onclick="claimFlashChallengeReward()">✨ Selesai (+XP)</button>
+        </div>
+      </div>
+
+      <!-- Maskot Faceless Anak Pria / Wanita Interaktif di Layar Utama -->
+      <div class="hero-mascot-card">
+        <div class="mascot-avatar-box" id="mascotAvatarBox" onclick="interactMascot()" title="Ketuk aku untuk semangat!">
+          <div id="mascotSvgHolder"></div>
+        </div>
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+            <strong style="font-size:0.98rem;" id="mascotTitle">Assalamu'alaikum, Sahabat Qur'an!</strong>
+            <button class="btn btn-soft btn-sm" onclick="toggleMascotGender()">👦/👧 Ganti Karakter</button>
+          </div>
+          <div class="speech-bubble" id="mascotSpeech">
+            Ketuk aku ya! Yuk pilih Juz atau Surah lalu dengarkan bacaan Qori' anak sebelum setoran.
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter 30 Juz, 114 Surah, & Rentang Ayat -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📖 Pilih Surah & Rentang Ayat</div>
+          <span class="badge badge-success" id="surahProgressBadge">0/114 Tuntas</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label for="juzFilter">Filter Juz (1 - 30)</label>
+            <select id="juzFilter" onchange="onJuzChange()">
+              <option value="all">Semua Juz (30 Juz)</option>
+            </select>
+          </div>
+          <div>
+            <label for="memFilter">Status Hafalan</label>
+            <select id="memFilter" onchange="populateSurahDropdown()">
+              <option value="all">Semua Surah</option>
+              <option value="memorized">Sudah Hafal (100%)</option>
+              <option value="inprogress">Sedang Dihafal</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label for="surahSelect">Pilih Surah (114 Surah)</label>
+          <select id="surahSelect" onchange="onSurahChange()"></select>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label for="startAyahInput">Dari Ayat</label>
+            <input type="number" id="startAyahInput" min="1" value="1" onchange="onRangeChange()" />
+          </div>
+          <div>
+            <label for="endAyahInput">Sampai Ayat</label>
+            <input type="number" id="endAyahInput" min="1" value="7" onchange="onRangeChange()" />
+          </div>
+        </div>
+
+        <div class="secondary-reading-control" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+          <button class="btn btn-soft btn-sm" onclick="applyPresetRange('all')">Semua Ayat</button>
+          <button class="btn btn-soft btn-sm" onclick="applyPresetRange('1-5')">Ayat 1–5</button>
+          <button class="btn btn-soft btn-sm" onclick="applyPresetRange('1-10')">Ayat 1–10</button>
+          <button class="btn btn-primary btn-sm" onclick="markCurrentRangeMemorized()">✓ Tandai Rentang Ini Hafal</button>
+        </div>
+
+        <!-- Audio Qori' Anak & Muallim -->
+        <div style="background:var(--bg-soft); border-radius:16px; padding:12px; border:1px solid var(--border);">
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div>
+              <label for="reciterSelect">Suara Qori' Anak / Muallim</label>
+              <select id="reciterSelect" onchange="saveSettingsFromQuick()">
+                <option value="ar.minshawimujawwad">Al-Minshawi & Murid Anak</option>
+                <option value="minshawi_child">Qori' Anak — Minshawi Child Repeat</option>
+                <option value="ar.husarymujawwad">Al-Husary Muallim (Tartil)</option>
+                <option value="ar.alafasy">Mishary Rashid Alafasy</option>
+              </select>
+            </div>
+            <div>
+              <label for="repeatSelect">Pengulangan & Kecepatan</label>
+              <div style="display:flex; gap:6px;">
+                <select id="repeatSelect" style="flex:1;">
+                  <option value="1">1x</option>
+                  <option value="3">3x</option>
+                  <option value="5">5x</option>
+                </select>
+                <select id="speedSelect" style="flex:1;" onchange="updateAudioSpeed()">
+                  <option value="0.85">0.85x</option>
+                  <option value="1" selected>1.0x</option>
+                  <option value="1.15">1.15x</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" style="flex:1;" id="playRangeBtn" onclick="playRangeAudio()">▶️ Putar Rentang Ayat</button>
+            <button class="btn btn-soft" onclick="stopRangeAudio()">⏹️ Stop</button>
+            <button class="btn btn-soft" id="toggleBlurBtn" onclick="toggleBlurMode()">🙈 Mode Uji Hafalan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar Ayat -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" id="activeSurahHeading">Surah Al-Fatihah (Ayat 1–7)</div>
+          <span class="badge badge-warn" id="rangeCountBadge">7 Ayat</span>
+        </div>
+        <div id="ayahListContainer">
+          <p style="color:var(--text-muted); text-align:center;">Memuat ayat Al-Qur'an...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LATIHAN GAME ==================== -->
+    <section id="tab-latihan" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎮 Arena Latihan Hafalan</div>
+          <span class="badge badge-success" id="quizScoreBadge">Skor Latihan: 0</span>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+          Berlatih dari rentang surah & ayat yang sedang dipilih di tab Murojaah.
+        </p>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <button class="btn btn-primary" id="modeSambungBtn" onclick="setGameMode('sambung')">🧩 Sambung Ayat</button>
+          <button class="btn btn-soft" id="modeSusunBtn" onclick="setGameMode('susun')">🔤 Susun Potongan Kata</button>
+        </div>
+
+        <div id="gamePlayArea"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SETORAN & EVALUASI ==================== -->
+    <section id="tab-setoran" class="tab-section">
+      <!-- Kartu Fokus Ayat Setoran -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎙️ Setoran & Koreksi Per Ayat</div>
+          <span class="badge badge-success" id="setoranProgressBadge">Ayat 1 / 7</span>
+        </div>
+
+        <!-- Navigasi Cepat Antar Ayat -->
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-soft btn-sm" onclick="prevSetoranAyah()">⬅️ Sebelumnya</button>
+          <div style="text-align:center;">
+            <strong id="setoranAyahTitle" style="font-size:0.95rem;">Al-Fatihah : Ayat 1</strong><br/>
+            <span id="setoranAyahStatusBadge" class="badge badge-warn">Belum Dinilai</span>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="nextSetoranAyah()">Selanjutnya ➡️</button>
+        </div>
+
+        <!-- Teks Ayat Target -->
+        <div class="ayah-box" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Bacaan Target:</span>
+            <button class="btn btn-soft btn-sm" onclick="playSingleSetoranReference()">🔊 Contoh Qori'</button>
+          </div>
+          <div id="setoranArabicText" class="arabic-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div id="setoranTranslationText" class="translation-text">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.</div>
+        </div>
+
+        <!-- Studio Rekaman Suara Anak -->
+        <div class="studio-box">
+          <div style="font-size:0.82rem; font-weight:700; margin-bottom:6px;" id="recStatusLabel">
+            Ketuk tombol mikrofon lalu bacakan ayat dengan tartil
+          </div>
+          <button id="micRecordBtn" class="mic-btn" onclick="toggleRecording()">🎙️</button>
+          <div class="waveform-bars" id="waveformBars">
+            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          </div>
+          <div style="font-size:0.84rem; font-weight:700;">
+            Durasi: <span id="recTimer">00:00</span> • Target Minimal Tajwid: <span id="targetMinDuration">3.0 dtk</span>
+          </div>
+
+          <!-- Pemutar Ulang Suara Anak -->
+          <div id="childPlaybackWrap" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+            <div style="font-size:0.8rem; font-weight:700; margin-bottom:6px; color:var(--primary-dark);">
+              🎧 Rekaman Suara Ananda:
+            </div>
+            <audio id="childAudioPlayer" controls style="width:100%; height:38px; margin-bottom:8px;"></audio>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <a id="downloadRecLink" class="btn btn-soft btn-sm" download="setoran-anak.webm">⬇️ Unduh Rekaman</a>
+              <button class="btn btn-soft btn-sm" onclick="resetCurrentAyahRecording()">🔄 Rekam Ulang Ayat Ini</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Hasil Koreksi Otomatis + Penilaian Orang Tua -->
+        <div id="evaluationPanel" style="background:var(--bg-input); border:1.5px solid var(--border); border-radius:18px; padding:14px; margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <strong style="font-size:0.95rem;">📊 Hasil Penilaian & Koreksi Tajwid</strong>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button class="btn btn-soft btn-sm" onclick="toggleParentEvalControls()">👨‍👩‍👧 Panel Orang Tua</button>
+              <select id="evalModeSelect" style="width:auto; padding:6px 10px; font-size:0.8rem;" onchange="recalculateCurrentAyahScore()">
+              <option value="auto">Otomatis Aplikasi</option>
+              <option value="hybrid" selected>Gabungan (Otomatis + Orang Tua)</option>
+              <option value="manual">Manual Orang Tua</option>
+            </select>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:10px; text-align:center;">
+            <div style="background:var(--bg-card); padding:8px; border-radius:12px; border:1px solid var(--border);">
+              <div style="font-size:0.72rem; color:var(--text-muted);">Ketepatan Lafal</div>
+              <strong id="subScoreAccuracy" style="font-size:1rem;">-</strong>
+            </div>
+            <div style="background:var(--bg-card); padding:8px; border-radius:12px; border:1px solid var(--border);">
+              <div style="font-size:0.72rem; color:var(--text-muted);">Panjang Tajwid</div>
+              <strong id="subScoreTajwid" style="font-size:1rem;">-</strong>
+            </div>
+            <div style="background:var(--bg-card); padding:8px; border-radius:12px; border:1px solid var(--border);">
+              <div style="font-size:0.72rem; color:var(--text-muted);">Kelancaran</div>
+              <strong id="subScoreFluency" style="font-size:1rem;">-</strong>
+            </div>
+          </div>
+
+          <div id="autoFeedbackBox" style="font-size:0.83rem; background:var(--bg-card); border-radius:12px; padding:10px; border:1px solid var(--border); margin-bottom:10px;">
+            Belum ada rekaman pada ayat ini. Rekam bacaan atau atur nilai orang tua di bawah.
+          </div>
+
+          <!-- Bedah Hukum Tajwid pada Ayat Ini -->
+          <div style="margin-bottom:12px;">
+            <div style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">🔍 Bedah Hukum Tajwid Ayat Ini:</div>
+            <div id="setoranTajwidList" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+
+          <!-- Penyesuaian Nilai Orang Tua -->
+          <div id="parentEvalControlsBox" class="parent-eval-drawer">
+            <label for="parentScoreSlider">Penilaian / Koreksi Orang Tua untuk Ayat Ini: <strong id="parentScoreDisplay">85</strong></label>
+            <input type="range" id="parentScoreSlider" min="40" max="100" value="85" oninput="onParentSliderChange()" />
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <div>
+                <span style="font-size:0.78rem; color:var(--text-muted);">Nilai Final Ayat Ini:</span>
+                <strong id="finalAyahScoreBig" style="font-size:1.3rem; color:var(--primary); margin-left:6px;">85</strong>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="lockCurrentAyahScore()">✅ Simpan Nilai Ayat Ini</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Papan Rekap Nilai Semua Ayat & Tombol Selesai Setoran -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 Rekap Nilai Masing-Masing Ayat</div>
+          <strong style="color:var(--primary);" id="sessionAvgPreview">Rata-rata: 0</strong>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0;">
+          Ketuk nomor ayat di bawah untuk berpindah dan menilai setiap ayat secara terpisah.
+        </p>
+        <div class="ayah-score-grid" id="setoranAyahGrid"></div>
+        <div style="margin-top:14px;">
+          <label for="sessionNoteInput">Catatan Orang Tua (Opsional)</label>
+          <input type="text" id="sessionNoteInput" placeholder="Contoh: Mad di ayat 2 sudah bagus, lanjut murojaah besok" />
+        </div>
+        <button class="btn btn-secondary btn-block" style="margin-top:12px;" onclick="finishSetoranSession()">
+          🏆 Selesaikan & Simpan Rapor Setoran
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: NILAI & PETA HAFALAN ==================== -->
+    <section id="tab-nilai" class="tab-section">
+      <!-- Ringkasan Progres Hafalan -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🗺️ Peta & Rekap Hafalan Surah & Ayat</div>
+          <button class="btn btn-primary btn-sm" onclick="openManualMemModal()">+ Tandai Hafalan</button>
+        </div>
+        <div class="grid-3" style="text-align:center; margin-bottom:10px;">
+          <div style="background:var(--bg-soft); padding:10px; border-radius:14px;">
+            <div style="font-size:0.74rem; color:var(--text-muted);">Surah Tuntas</div>
+            <strong style="font-size:1.2rem; color:var(--primary);" id="statSurahDone">0 / 114</strong>
+          </div>
+          <div style="background:var(--bg-soft); padding:10px; border-radius:14px;">
+            <div style="font-size:0.74rem; color:var(--text-muted);">Ayat Hafal</div>
+            <strong style="font-size:1.2rem; color:var(--primary);" id="statAyahDone">0</strong>
+          </div>
+          <div style="background:var(--bg-soft); padding:10px; border-radius:14px;">
+            <div style="font-size:0.74rem; color:var(--text-muted);">Progres 30 Juz</div>
+            <strong style="font-size:1.2rem; color:var(--secondary);" id="statKhatamPct">0%</strong>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="khatamProgressBar" style="width:0%"></div>
+        </div>
+        <div id="memorizedSurahList" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- Koleksi Lencana Pencapaian -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏅 Koleksi Lencana Hafalan</div>
+          <span class="badge badge-success" id="badgesCountBadge">0/6 Terbuka</span>
+        </div>
+        <div class="badge-grid" id="badgesCollectionGrid"></div>
+      </div>
+
+      <!-- Riwayat Rapor Setoran -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📜 Riwayat Nilai Setoran</div>
+          <button class="btn btn-soft btn-sm" onclick="exportBackupJson()">⬇️ Backup JSON</button>
+        </div>
+        <div id="historyListContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SETTING ==================== -->
+    <section id="tab-setting" class="tab-section">
+      <!-- Profil & Tampilan -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚙️ Profil Anak & Tampilan</div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="childNameInput">Nama Panggilan Anak</label>
+          <input type="text" id="childNameInput" placeholder="Contoh: Aisyah / Rayyan" onchange="saveSettingsFromForm()" />
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label for="themeSelect">Tema Layar</label>
+            <select id="themeSelect" onchange="saveSettingsFromForm()">
+              <option value="light">☀️ Mode Terang</option>
+              <option value="dark">🌙 Mode Gelap</option>
+            </select>
+          </div>
+          <div>
+            <label for="accentSelect">Warna Aksen</label>
+            <select id="accentSelect" onchange="saveSettingsFromForm()">
+              <option value="emerald">🌿 Hijau Zamrud</option>
+              <option value="sky">🌊 Biru Langit</option>
+              <option value="amber">🌟 Kuning Madu</option>
+              <option value="violet">🍇 Ungu Ceria</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="arabicSizeSlider">Ukuran Huruf Arab Al-Qur'an: <strong id="arabicSizeLabel">30px</strong></label>
+          <input type="range" id="arabicSizeSlider" min="22" max="44" value="30" oninput="saveSettingsFromForm()" />
+          <div class="arabic-text" style="background:var(--bg-input); padding:8px 12px; border-radius:12px; margin-top:6px; border:1px solid var(--border);">
+            الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label for="baseFontSelect">Ukuran Teks Aplikasi</label>
+            <select id="baseFontSelect" onchange="saveSettingsFromForm()">
+              <option value="14px">Kecil (14px)</option>
+              <option value="15px" selected>Normal (15px)</option>
+              <option value="17px">Besar (17px)</option>
+            </select>
+          </div>
+          <div>
+            <label for="showTranslationSelect">Tampilkan Terjemahan</label>
+            <select id="showTranslationSelect" onchange="saveSettingsFromForm()">
+              <option value="yes" selected>Ya, Tampilkan</option>
+              <option value="no">Sembunyikan</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <label for="sfxEnabledSelect">Efek Suara Lucu & Interaktif (Web Audio API)</label>
+          <select id="sfxEnabledSelect" onchange="saveSettingsFromForm()">
+            <option value="on" selected>🔊 Aktif (Suara Ceria & Lembut)</option>
+            <option value="off">🔇 Mode Hening (Matikan Efek Suara)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Lisensi & Generator Kode Akses Penjual -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔐 Lisensi & Akses Pembeli</div>
+          <span class="badge badge-success" id="licenseStatusBadge">Aktif</span>
+        </div>
+        <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+          ID Perangkat: <strong id="deviceIdText">-</strong><br/>
+          Status Aktivasi: <strong id="licenseDetailText">-</strong>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-soft btn-sm" onclick="lockDeviceLicense()">🔒 Kunci Ulang Layar Aktivasi</button>
+        </div>
+      </div>
+
+      <!-- Manajemen Backup Data -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">💾 Backup & Pemulihan Data (JSON)</div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0;">
+          Riwayat nilai dan peta hafalan tersimpan lokal di browser ini. Backup secara berkala agar aman saat ganti HP/browser.
+          <br/>Terakhir Backup: <strong id="lastBackupLabel">Belum pernah</strong>
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="exportBackupJson()">⬇️ Export Backup (.json)</button>
+          <label class="btn btn-soft btn-sm" style="margin:0; cursor:pointer;">
+            ⬆️ Import Backup (.json)
+            <input type="file" accept=".json" style="display:none;" onchange="handleImportFile(event)" />
+          </label>
+          <button class="btn btn-danger btn-sm" onclick="resetAllAppData()">🗑️ Reset Data</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="murojaah" onclick="switchTab('murojaah')">
+      <span class="nav-icon">📖</span>
+      <span>Murojaah</span>
+    </button>
+    <button class="nav-item" data-tab="latihan" onclick="switchTab('latihan')">
+      <span class="nav-icon">🎮</span>
+      <span>Latihan</span>
+    </button>
+    <button class="nav-item" data-tab="setoran" onclick="switchTab('setoran')">
+      <span class="nav-icon">🎙️</span>
+      <span>Setoran</span>
+    </button>
+    <button class="nav-item" data-tab="nilai" onclick="switchTab('nilai')">
+      <span class="nav-icon">🏆</span>
+      <span>Nilai</span>
+    </button>
+    <button class="nav-item" data-tab="setting" onclick="switchTab('setting')">
+      <span class="nav-icon">⚙️</span>
+      <span>Setting</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL 1: LAYAR AKTIVASI KODE AKSES ==================== -->
+  <div id="licenseGateModal" class="overlay-modal">
+    <div class="modal-box">
+      <div style="text-align:center; margin-bottom:14px;">
+        <div style="font-size:2.4rem;">🌙✨</div>
+        <h2 style="color:var(--primary); margin-top:4px;">Aktivasi HafizCilik</h2>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin:6px 0 0;">
+          Masukkan <strong>Kode Akses Unik</strong> Anda untuk membuka aplikasi (1 Kode berlaku untuk 1 perangkat/browser).
+        </p>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="accessCodeInput">Kode Akses Pembeli</label>
+        <input type="text" id="accessCodeInput" placeholder="Contoh: HC-UJI-2026-01" style="text-transform:uppercase; font-weight:700; letter-spacing:1px;" />
+      </div>
+      <div id="licenseErrorMsg" style="color:var(--danger); font-size:0.8rem; font-weight:700; margin-bottom:10px; display:none;"></div>
+      <button class="btn btn-primary btn-block" onclick="verifyAndActivateCode()">🔓 Aktifkan Sekarang</button>
+      <p style="font-size:0.76rem; color:var(--text-muted); text-align:center; margin-top:12px; margin-bottom:0;">
+        Belum punya kode akses? Hubungi penjual untuk mendapatkan kode aktivasi resmi <strong>HafizCilik</strong>.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: TANDAI HAFALAN MANUAL ==================== -->
+  <div id="manualMemModal" class="overlay-modal">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">✅ Tandai Hafalan Surah & Ayat</div>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('manualMemModal')">✕</button>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="manualMemSurah">Pilih Surah</label>
+        <select id="manualMemSurah" onchange="syncManualMemRange()"></select>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label for="manualMemStart">Dari Ayat</label>
+          <input type="number" id="manualMemStart" min="1" value="1" />
+        </div>
+        <div>
+          <label for="manualMemEnd">Sampai Ayat</label>
+          <input type="number" id="manualMemEnd" min="1" value="7" />
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="saveManualMemorized(true)">✓ Tandai Sudah Hafal</button>
+        <button class="btn btn-soft" style="flex:1;" onclick="saveManualMemorized(false)">✕ Hapus Tanda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: PERAYAAN SELESAI SETORAN ==================== -->
+  <div id="celebrationModal" class="overlay-modal">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:3rem;">🎉🌟🏆</div>
+      <h2 style="color:var(--primary); margin-top:6px;">MasyaAllah, Hebat!</h2>
+      <p id="celebrationSubtitle" style="font-size:0.9rem; color:var(--text-muted);"></p>
+      <div style="background:var(--bg-soft); border-radius:18px; padding:14px; margin:12px 0;">
+        <div style="font-size:0.8rem; color:var(--text-muted);">Nilai Rata-Rata Setoran</div>
+        <div style="font-size:2.2rem; font-weight:800; color:var(--primary);" id="celebrationAvgScore">92</div>
+        <div id="celebrationStarsRow" style="font-size:1.5rem; margin-top:4px;">⭐⭐⭐</div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="closeModal('celebrationModal'); switchTab('nilai');">Lihat Rapor & Peta Hafalan</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. KONFIGURASI KODE AKSES & HASH SHA-256 (UNTUK PENJUAL)
+       ========================================================================= */
+    const ACCESS_CONFIG = {
+      requireActivation: true,
+      validCodeHashes: [
+        "b110316283b7d8560fbc48a34184667ea49027e06a467c602a74f442cd76f854",
+        "86dba8062bdaa46573c4f6eefe0f9756e1789d3ad3595f1eb0966fc68e3662a1",
+        "76ac14e2ed0b005734aeb4f4d7d3552b256bd0074ca01fea60f21d6d2f54b4fa",
+        "ed7a4d128a9a4ede24ecbade7c13404348b0c09de728c047c5c0234b4d9116b6",
+        "65852092e73d7d8e993755644f0050e5431ec933dba5c97fab8391f35bb24573",
+        "7c40559c10c244362c0a64e71497a288d7e819296a697834b92e9ee80485ab56",
+        "a681192f3ee1ecfa1de957a090fd60c595726752ce5d37073daa33328417a5f7",
+        "511c8e286c27bec080be452af5f087ddc5f3fa6c5fd40511223edbe0fc80b5c9",
+        "fabc8b5a58f7a8a4bcbc9f1f38d94889e9a457d1e4c9d84e725ebfe244a721ae",
+        "100b9839a7dc225c3045ed5b356a8aabf8a7e637f40ffbee484b48b2fd203786",
+        "ad8d66dcbc56c0ec6c15e76a3a07a6b8a1129d56be873f1804671aa4af7ebf1",
+        "49ccff7fbe8bec95b937bdd2becb742d3ec017004fdbbef0bdc610d16f182d7a",
+        "a203e49bc779039b8110e5083570ab1d9447da6a79784c6006f6cfa702ff9a0a",
+        "30caa28126b2b3dd80ae471f3e44c4df6b3dc217446ab57c727ef27cea52b281",
+        "41dabaad430ba8dcab7967e7640dfa8ead76e5a207d0fe4d1500b5c72a6fb9b8",
+        "927ade0bbe4613215bfabd0b86031fa06fc383fa7db1e67b32fd57122c3ac175",
+        "5202e20001aee14bf17c18fb84f087ff9274444fa681f93a37f3d0a184c6908b",
+        "4aed9df7281d005c0735669bcf913655b73edaaad1984e6a4a3fecc3f6e1558c",
+        "982b89c49fd3c17f661cd87959cf0bd5adba56c1783e4318b06498b6737d576d",
+        "e4b2fcc8b27484664ff3f6e7df7710979f0435f416ed1545233a338df4d76ab6",
+        "7a52491285093f77f62db4ce79d19ce236a58b1895f19f11d2316d4ed3758701",
+        "a0d3acc486148c99b614be84c05ebaf18b84c2a6b79aedf279972cca9c5f33b2",
+        "ae7dfaae608834d20fcd9753d1b59a6a8d7c01ba34bb965b981a75971ba9ae0b",
+        "9b594f3469116e9f4e17081e08e0f3ca0f679af73b85adebaa86683bab8f10fa",
+        "22e8268d8f82adb2386978d832355726045c40dd2b85a9e892827e506e41279d",
+        "81290b206ed03820565548bc546b2aa9ad94673051a900a4ff84baf9a694f534",
+        "12edcd708aaec513c78c08a5983667d051b1164762a54aacdaea3dc099acc19d",
+        "395c81e63bee8fde655496b5a2f63c74660d17206b4900479abe6f969285571b",
+        "6ef306db4937c1533417e07d16748e34c6135f31fd150cd285ebe43edecb7195",
+        "f44fa8a70e4fda91f8fb6ab4568a655448dbb8a25af8032e7c109bac06130670",
+        "f4530ce5a197f1f4142f4437f5311d5742ac7df3f20e75faa7435cb2be4746b1",
+        "3e378a948e29ca19c78551d464c032b8d0e6559b758808f27399f42c608f47de",
+        "e65ff2a226f61ed368292ccd1561e1a65d629236b70db75a464a04311ccbc3c0",
+        "a556933536b50c1252a72485408387c989ebad3929388a88ce130f25bb90de0e",
+        "27640c9cebd4f0960f7bb6e4bda5c1309823ee70acb70bde8dac5920da210681",
+        "a34a166b53986bafd05f64d2a21013cb2b2053c719f4ffa5091fbad212503c7a",
+        "e0ef39d8f75c430f10b1a87ef2fea6a7bea827efc104229a1cf13df8ba6842b5",
+        "4502749df50e27095874e6a1db3ace0a5f4dc1f36cdf5ebb7412617281a22d1e",
+        "4203e365f9b8ae72a133bbf971d75dd7a82af70e12e7ea2211b2d3b3f73f5812",
+        "363ce5a252722aa9eef62705de18e16bd6d05464fc02546875f3592fa5f63bf5",
+        "f756352e527adb9e6d0ca0f91f74d41b35b8f2b00193884969d0f52e6963b474",
+        "12f34260e8ae5ede3371a84c1b5a898014f3543b0295c8830e5ce52a76dfe8f7",
+        "fe222a31f67e37c477d6509780c9e6b9edad4a9ce10a90e330808368ed986ac9",
+        "245c3fa4297edb3327014381edba568d68127b729b7f83a3dd9c5fbd1419e3a8",
+        "44b07cafd9a80432396ae4b5d1edc98421c9e0a17ede531647065755ca37e235",
+        "09eb824364970051384a806310920556f149fab6d21144a33ab529d244c07129",
+        "d64b475ddc995c57f8c16e24c9a4a85d00776211fa10b69c629767ab94ae9522",
+        "fbe71d3fd3b5cf94565591780a779e133f66c71cf4a4791273a83d2131e8d280",
+        "e7daa813d970c27fe49e38cf26120eb5d1d35ef53db2f12d3dbb9a8dbfaa9ffe",
+        "8a92536c22e4d65af937b0bd7dcb1d1a0c338665511d840832579a04d7c3fc4b"
+      ]
+    };
+
+    /* =========================================================================
+       2. DATABASE 114 SURAH & PEMETAAN 30 JUZ + FALLBACK OFFLINE
+       ========================================================================= */
+    const SURAH_LIST = [
+      { n: 1, name: "Al-Fatihah", ar: "الفاتحة", ayahs: 7, juz: [1] },
+      { n: 2, name: "Al-Baqarah", ar: "البقرة", ayahs: 286, juz: [1, 2, 3] },
+      { n: 3, name: "Ali 'Imran", ar: "آل عمران", ayahs: 200, juz: [3, 4] },
+      { n: 4, name: "An-Nisa'", ar: "النساء", ayahs: 176, juz: [4, 5, 6] },
+      { n: 5, name: "Al-Ma'idah", ar: "المائدة", ayahs: 120, juz: [6, 7] },
+      { n: 6, name: "Al-An'am", ar: "الأنعام", ayahs: 165, juz: [7, 8] },
+      { n: 7, name: "Al-A'raf", ar: "الأعراف", ayahs: 206, juz: [8, 9] },
+      { n: 8, name: "Al-Anfal", ar: "الأنفال", ayahs: 75, juz: [9, 10] },
+      { n: 9, name: "At-Taubah", ar: "التوبة", ayahs: 129, juz: [10, 11] },
+      { n: 10, name: "Yunus", ar: "يونس", ayahs: 109, juz: [11] },
+      { n: 11, name: "Hud", ar: "هود", ayahs: 123, juz: [11, 12] },
+      { n: 12, name: "Yusuf", ar: "يوسف", ayahs: 111, juz: [12, 13] },
+      { n: 13, name: "Ar-Ra'd", ar: "الرعد", ayahs: 43, juz: [13] },
+      { n: 14, name: "Ibrahim", ar: "إبراهيم", ayahs: 52, juz: [13] },
+      { n: 15, name: "Al-Hijr", ar: "الحجر", ayahs: 99, juz: [14] },
+      { n: 16, name: "An-Nahl", ar: "النحل", ayahs: 128, juz: [14] },
+      { n: 17, name: "Al-Isra'", ar: "الإسراء", ayahs: 111, juz: [15] },
+      { n: 18, name: "Al-Kahf", ar: "الكهف", ayahs: 110, juz: [15, 16] },
+      { n: 19, name: "Maryam", ar: "مريم", ayahs: 98, juz: [16] },
+      { n: 20, name: "Ta-Ha", ar: "طه", ayahs: 135, juz: [16] },
+      { n: 21, name: "Al-Anbiya'", ar: "الأنبياء", ayahs: 112, juz: [17] },
+      { n: 22, name: "Al-Hajj", ar: "الحج", ayahs: 78, juz: [17] },
+      { n: 23, name: "Al-Mu'minun", ar: "المؤمنون", ayahs: 118, juz: [18] },
+      { n: 24, name: "An-Nur", ar: "النور", ayahs: 64, juz: [18] },
+      { n: 25, name: "Al-Furqan", ar: "الفرقان", ayahs: 77, juz: [18, 19] },
+      { n: 26, name: "Asy-Syu'ara'", ar: "الشعراء", ayahs: 227, juz: [19] },
+      { n: 27, name: "An-Naml", ar: "النمل", ayahs: 93, juz: [19, 20] },
+      { n: 28, name: "Al-Qasas", ar: "القصص", ayahs: 88, juz: [20] },
+      { n: 29, name: "Al-'Ankabut", ar: "العنكبوت", ayahs: 69, juz: [20, 21] },
+      { n: 30, name: "Ar-Rum", ar: "الروم", ayahs: 60, juz: [21] },
+      { n: 31, name: "Luqman", ar: "لقمان", ayahs: 34, juz: [21] },
+      { n: 32, name: "As-Sajdah", ar: "السجدة", ayahs: 30, juz: [21] },
+      { n: 33, name: "Al-Ahzab", ar: "الأحزاب", ayahs: 73, juz: [21, 22] },
+      { n: 34, name: "Saba'", ar: "سبأ", ayahs: 54, juz: [22] },
+      { n: 35, name: "Fatir", ar: "فاطر", ayahs: 45, juz: [22] },
+      { n: 36, name: "Ya-Sin", ar: "يس", ayahs: 83, juz: [22, 23] },
+      { n: 37, name: "As-Saffat", ar: "الصافات", ayahs: 182, juz: [23] },
+      { n: 38, name: "Sad", ar: "ص", ayahs: 88, juz: [23] },
+      { n: 39, name: "Az-Zumar", ar: "الزمر", ayahs: 75, juz: [23, 24] },
+      { n: 40, name: "Ghafir", ar: "غافر", ayahs: 85, juz: [24] },
+      { n: 41, name: "Fussilat", ar: "فصلت", ayahs: 54, juz: [24, 25] },
+      { n: 42, name: "Asy-Syura", ar: "الشورى", ayahs: 53, juz: [25] },
+      { n: 43, name: "Az-Zukhruf", ar: "الزخرف", ayahs: 89, juz: [25] },
+      { n: 44, name: "Ad-Dukhan", ar: "الدخان", ayahs: 59, juz: [25] },
+      { n: 45, name: "Al-Jasiyah", ar: "الجاثية", ayahs: 37, juz: [25] },
+      { n: 46, name: "Al-Ahqaf", ar: "الأحقاف", ayahs: 35, juz: [26] },
+      { n: 47, name: "Muhammad", ar: "محمد", ayahs: 38, juz: [26] },
+      { n: 48, name: "Al-Fath", ar: "الفتح", ayahs: 29, juz: [26] },
+      { n: 49, name: "Al-Hujurat", ar: "الحجرات", ayahs: 18, juz: [26] },
+      { n: 50, name: "Qaf", ar: "ق", ayahs: 45, juz: [26] },
+      { n: 51, name: "Az-Zariyat", ar: "الذاريات", ayahs: 60, juz: [26, 27] },
+      { n: 52, name: "At-Tur", ar: "الطور", ayahs: 49, juz: [27] },
+      { n: 53, name: "An-Najm", ar: "النجم", ayahs: 62, juz: [27] },
+      { n: 54, name: "Al-Qamar", ar: "القمر", ayahs: 55, juz: [27] },
+      { n: 55, name: "Ar-Rahman", ar: "الرحمن", ayahs: 78, juz: [27] },
+      { n: 56, name: "Al-Waqi'ah", ar: "الواقعة", ayahs: 96, juz: [27] },
+      { n: 57, name: "Al-Hadid", ar: "الحديد", ayahs: 29, juz: [27] },
+      { n: 58, name: "Al-Mujadilah", ar: "المجادلة", ayahs: 22, juz: [28] },
+      { n: 59, name: "Al-Hasyr", ar: "الحشر", ayahs: 24, juz: [28] },
+      { n: 60, name: "Al-Mumtahanah", ar: "الممتحنة", ayahs: 13, juz: [28] },
+      { n: 61, name: "As-Saff", ar: "الصف", ayahs: 14, juz: [28] },
+      { n: 62, name: "Al-Jumu'ah", ar: "الجمعة", ayahs: 11, juz: [28] },
+      { n: 63, name: "Al-Munafiqun", ar: "المنافقون", ayahs: 11, juz: [28] },
+      { n: 64, name: "At-Taghabun", ar: "التغابن", ayahs: 18, juz: [28] },
+      { n: 65, name: "At-Talaq", ar: "الطلاق", ayahs: 12, juz: [28] },
+      { n: 66, name: "At-Tahrim", ar: "التحريم", ayahs: 12, juz: [28] },
+      { n: 67, name: "Al-Mulk", ar: "الملك", ayahs: 30, juz: [29] },
+      { n: 68, name: "Al-Qalam", ar: "القلم", ayahs: 52, juz: [29] },
+      { n: 69, name: "Al-Haqqah", ar: "الحاقة", ayahs: 52, juz: [29] },
+      { n: 70, name: "Al-Ma'arij", ar: "المعارج", ayahs: 44, juz: [29] },
+      { n: 71, name: "Nuh", ar: "نوح", ayahs: 28, juz: [29] },
+      { n: 72, name: "Al-Jinn", ar: "الجن", ayahs: 28, juz: [29] },
+      { n: 73, name: "Al-Muzzammil", ar: "المزمل", ayahs: 20, juz: [29] },
+      { n: 74, name: "Al-Muddassir", ar: "المدثر", ayahs: 56, juz: [29] },
+      { n: 75, name: "Al-Qiyamah", ar: "القيامة", ayahs: 40, juz: [29] },
+      { n: 76, name: "Al-Insan", ar: "الإنسان", ayahs: 31, juz: [29] },
+      { n: 77, name: "Al-Mursalat", ar: "المرسلات", ayahs: 50, juz: [29] },
+      { n: 78, name: "An-Naba'", ar: "النبأ", ayahs: 40, juz: [30] },
+      { n: 79, name: "An-Nazi'at", ar: "النازعات", ayahs: 46, juz: [30] },
+      { n: 80, name: "'Abasa", ar: "عبس", ayahs: 42, juz: [30] },
+      { n: 81, name: "At-Takwir", ar: "التكوير", ayahs: 29, juz: [30] },
+      { n: 82, name: "Al-Infitar", ar: "الانفطار", ayahs: 19, juz: [30] },
+      { n: 83, name: "Al-Mutaffifin", ar: "المطففين", ayahs: 36, juz: [30] },
+      { n: 84, name: "Al-Insyiqaq", ar: "الانشقاق", ayahs: 25, juz: [30] },
+      { n: 85, name: "Al-Buruj", ar: "البروج", ayahs: 22, juz: [30] },
+      { n: 86, name: "At-Tariq", ar: "الطارق", ayahs: 17, juz: [30] },
+      { n: 87, name: "Al-A'la", ar: "الأعلى", ayahs: 19, juz: [30] },
+      { n: 88, name: "Al-Ghasyiyah", ar: "الغاشية", ayahs: 26, juz: [30] },
+      { n: 89, name: "Al-Fajr", ar: "الفجر", ayahs: 30, juz: [30] },
+      { n: 90, name: "Al-Balad", ar: "البلد", ayahs: 20, juz: [30] },
+      { n: 91, name: "Asy-Syams", ar: "الشمس", ayahs: 15, juz: [30] },
+      { n: 92, name: "Al-Lail", ar: "الليل", ayahs: 21, juz: [30] },
+      { n: 93, name: "Ad-Duha", ar: "الضحى", ayahs: 11, juz: [30] },
+      { n: 94, name: "Asy-Syarh", ar: "الشرح", ayahs: 8, juz: [30] },
+      { n: 95, name: "At-Tin", ar: "التين", ayahs: 8, juz: [30] },
+      { n: 96, name: "Al-'Alaq", ar: "العلق", ayahs: 19, juz: [30] },
+      { n: 97, name: "Al-Qadr", ar: "القدر", ayahs: 5, juz: [30] },
+      { n: 98, name: "Al-Bayyinah", ar: "البينة", ayahs: 8, juz: [30] },
+      { n: 99, name: "Az-Zalzalah", ar: "الزلزلة", ayahs: 8, juz: [30] },
+      { n: 100, name: "Al-'Adiyat", ar: "العاديات", ayahs: 11, juz: [30] },
+      { n: 101, name: "Al-Qari'ah", ar: "القارعة", ayahs: 11, juz: [30] },
+      { n: 102, name: "At-Takasur", ar: "التكاثر", ayahs: 8, juz: [30] },
+      { n: 103, name: "Al-'Asr", ar: "العصر", ayahs: 3, juz: [30] },
+      { n: 104, name: "Al-Humazah", ar: "الهمزة", ayahs: 9, juz: [30] },
+      { n: 105, name: "Al-Fil", ar: "الفيل", ayahs: 5, juz: [30] },
+      { n: 106, name: "Quraisy", ar: "قريش", ayahs: 4, juz: [30] },
+      { n: 107, name: "Al-Ma'un", ar: "الماعون", ayahs: 7, juz: [30] },
+      { n: 108, name: "Al-Kausar", ar: "الكوثر", ayahs: 3, juz: [30] },
+      { n: 109, name: "Al-Kafirun", ar: "الكافرون", ayahs: 6, juz: [30] },
+      { n: 110, name: "An-Nasr", ar: "النصر", ayahs: 3, juz: [30] },
+      { n: 111, name: "Al-Lahab", ar: "المسد", ayahs: 5, juz: [30] },
+      { n: 112, name: "Al-Ikhlas", ar: "الإخلاص", ayahs: 4, juz: [30] },
+      { n: 113, name: "Al-Falaq", ar: "الفلق", ayahs: 5, juz: [30] },
+      { n: 114, name: "An-Nas", ar: "الناس", ayahs: 6, juz: [30] }
+    ];
+
+    const OFFLINE_FALLBACK = {
+      1: [
+        { numberInSurah: 1, globalNumber: 1, text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", translation: "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang." },
+        { numberInSurah: 2, globalNumber: 2, text: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", translation: "Segala puji bagi Allah, Tuhan seluruh alam," },
+        { numberInSurah: 3, globalNumber: 3, text: "الرَّحْمَٰنِ الرَّحِيمِ", translation: "Yang Maha Pengasih, Maha Penyayang," },
+        { numberInSurah: 4, globalNumber: 4, text: "مَالِكِ يَوْمِ الدِّينِ", translation: "Pemilik hari pembalasan." },
+        { numberInSurah: 5, globalNumber: 5, text: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", translation: "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan." },
+        { numberInSurah: 6, globalNumber: 6, text: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", translation: "Tunjukilah kami jalan yang lurus," },
+        { numberInSurah: 7, globalNumber: 7, text: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", translation: "(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat." }
+      ],
+      112: [
+        { numberInSurah: 1, globalNumber: 6222, text: "قُلْ هُوَ اللَّهُ أَحَدٌ", translation: "Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa." },
+        { numberInSurah: 2, globalNumber: 6223, text: "اللَّهُ الصَّمَدُ", translation: "Allah tempat meminta segala sesuatu." },
+        { numberInSurah: 3, globalNumber: 6224, text: "لَمْ يَلِدْ وَلَمْ يُولَدْ", translation: "(Allah) tidak beranak dan tidak pula diperanakkan." },
+        { numberInSurah: 4, globalNumber: 6225, text: "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ", translation: "Dan tidak ada sesuatu yang setara dengan Dia." }
+      ],
+      114: [
+        { numberInSurah: 1, globalNumber: 6231, text: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ", translation: "Katakanlah, Aku berlindung kepada Tuhannya manusia," },
+        { numberInSurah: 2, globalNumber: 6232, text: "مَلِكِ النَّاسِ", translation: "Raja manusia," },
+        { numberInSurah: 3, globalNumber: 6233, text: "إِلَٰهِ النَّاسِ", translation: "Sembahan manusia," },
+        { numberInSurah: 4, globalNumber: 6234, text: "مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", translation: "dari kejahatan (bisikan) setan yang bersembunyi," },
+        { numberInSurah: 5, globalNumber: 6235, text: "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ", translation: "yang membisikkan (kejahatan) ke dalam dada manusia," },
+        { numberInSurah: 6, globalNumber: 6236, text: "مِنَ الْجِنَّةِ وَالنَّاسِ", translation: "dari (golongan) jin dan manusia." }
+      ]
+    };
+
+    /* =========================================================================
+       3. STATE APLIKASI & PENYIMPANAN AMAN (LOCALSTORAGE + MEMORY FALLBACK)
+       ========================================================================= */
+    const STORAGE_KEY = "hafizcilik_v4_state";
+    const LICENSE_KEY = "hafizcilik_v4_license";
+    let memoryStorageFallback = {};
+
+    function safeGetStorage(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return memoryStorageFallback[key] || null;
+      }
+    }
+
+    function safeSetStorage(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch (e) {
+        memoryStorageFallback[key] = val;
+      }
+    }
+
+    let appState = {
+      stars: 0,
+      xp: 0,
+      quizScore: 0,
+      history: [],
+      memorizedMap: {}, // { "1": [1,2,3], "112": [1,2,3,4] }
+      lastBackupAt: null,
+      settings: {
+        childName: "",
+        mascotGender: "boy", // 'boy' | 'girl'
+        theme: "light",
+        accent: "emerald",
+        arabicSize: 30,
+        baseFont: "15px",
+        showTranslation: "yes",
+        reciter: "ar.minshawimujawwad"
+      }
+    };
+
+    let currentSurahNum = 1;
+    let currentRangeStart = 1;
+    let currentRangeEnd = 7;
+    let loadedSurahAyahs = [];
+    let isBlurMode = false;
+
+    // Audio playback state
+    let rangeAudioObj = new Audio();
+    let isPlayingRange = false;
+    let playQueue = [];
+    let playQueueIdx = 0;
+
+    // Game state
+    let gameMode = "sambung";
+    let currentGameAnswer = "";
+    let selectedWordTiles = [];
+
+    // Setoran & Recording state
+    let setoranActiveAyah = 1;
+    let setoranEvaluations = {}; // { [ayahNum]: { score, accuracy, tajwid, fluency, feedback, duration, transcript, locked } }
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+    let recStartTime = 0;
+    let recTimerInterval = null;
+    let speechRecognizer = null;
+    let liveTranscript = "";
+    let audioCtx = null;
+    let analyserNode = null;
+    let activeAudioFrames = 0;
+    let totalAudioFrames = 0;
+
+    /* =========================================================================
+       4. INISIALISASI & SISTEM LISENSI / HASH SHA-256
+       ========================================================================= */
+    async function sha256Hex(text) {
+      const clean = String(text || "").trim().toUpperCase();
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(clean);
+        const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      // Fallback hash deterministik sederhana jika crypto.subtle tidak tersedia
+      let h = 2166136261;
+      for (let i = 0; i < clean.length; i++) {
+        h ^= clean.charCodeAt(i);
+        h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+      }
+      return ("00000000" + (h >>> 0).toString(16)).slice(-8);
+    }
+
+    function getOrCreateDeviceId() {
+      let lic = JSON.parse(safeGetStorage(LICENSE_KEY) || "{}");
+      if (!lic.deviceId) {
+        lic.deviceId = "DEV-" + Math.random().toString(36).substring(2, 6).toUpperCase() + "-" + Date.now().toString(36).toUpperCase().slice(-4);
+        safeSetStorage(LICENSE_KEY, JSON.stringify(lic));
+      }
+      return lic.deviceId;
+    }
+
+    function checkLicenseGate() {
+      const deviceId = getOrCreateDeviceId();
+      const lic = JSON.parse(safeGetStorage(LICENSE_KEY) || "{}");
+      const gate = document.getElementById("licenseGateModal");
+
+      document.getElementById("deviceIdText").textContent = deviceId;
+
+      if (!ACCESS_CONFIG.requireActivation) {
+        gate.classList.remove("open");
+        document.getElementById("licenseStatusBadge").textContent = "Terbuka";
+        document.getElementById("licenseDetailText").textContent = "Mode Bebas Akses";
+        return;
+      }
+
+      if (lic.activated && lic.boundDeviceId === deviceId) {
+        gate.classList.remove("open");
+        document.getElementById("licenseStatusBadge").textContent = lic.isDemo ? "Mode Uji Coba" : "Teraktivasi";
+        document.getElementById("licenseDetailText").textContent = (lic.maskedCode || "Aktif") + " (" + (lic.activatedAt || "-") + ")";
+      } else {
+        gate.classList.add("open");
+        document.getElementById("licenseStatusBadge").textContent = "Terkunci";
+        document.getElementById("licenseDetailText").textContent = "Belum diaktivasi";
+      }
+    }
+
+    async function verifyAndActivateCode() {
+      const rawInput = document.getElementById("accessCodeInput").value.trim().toUpperCase();
+      const errEl = document.getElementById("licenseErrorMsg");
+      if (!rawInput) {
+        errEl.textContent = "Silakan masukkan kode akses terlebih dahulu.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      const inputHash = await sha256Hex(rawInput);
+      const isHashMatch = ACCESS_CONFIG.validCodeHashes.includes(inputHash);
+
+      if (!isHashMatch) {
+        errEl.textContent = "Kode akses tidak valid atau salah ketik. Periksa kembali kode dari penjual.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      const deviceId = getOrCreateDeviceId();
+      const licData = {
+        deviceId: deviceId,
+        boundDeviceId: deviceId,
+        activated: true,
+        isDemo: false,
+        codeHash: inputHash,
+        maskedCode: rawInput.slice(0, 5) + "****",
+        activatedAt: new Date().toLocaleDateString("id-ID")
+      };
+      safeSetStorage(LICENSE_KEY, JSON.stringify(licData));
+      errEl.style.display = "none";
+      checkLicenseGate();
+      showToast("✅ Aktivasi berhasil! Perangkat ini telah terdaftar.");
+    }
+
+    function bypassForDemo() {
+      const deviceId = getOrCreateDeviceId();
+      const licData = {
+        deviceId: deviceId,
+        boundDeviceId: deviceId,
+        activated: true,
+        isDemo: true,
+        maskedCode: "MODE-UJI",
+        activatedAt: new Date().toLocaleDateString("id-ID")
+      };
+      safeSetStorage(LICENSE_KEY, JSON.stringify(licData));
+      checkLicenseGate();
+      showToast("⚡ Mode uji coba aktif!");
+    }
+
+    function lockDeviceLicense() {
+      const deviceId = getOrCreateDeviceId();
+      safeSetStorage(LICENSE_KEY, JSON.stringify({ deviceId: deviceId, activated: false }));
+      checkLicenseGate();
+    }
+
+    /* =========================================================================
+       5. LOAD & SAVE STATE + APPLY SETTINGS + MASCOT FACELESS SVG
+       ========================================================================= */
+    function loadSavedData() {
+      try {
+        const raw = safeGetStorage(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            settings: { ...appState.settings, ...(parsed.settings || {}) },
+            memorizedMap: parsed.memorizedMap || {},
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        }
+      } catch (e) {
+        console.warn("Memuat state default:", e);
+      }
+    }
+
+    function saveData() {
+      safeSetStorage(STORAGE_KEY, JSON.stringify(appState));
+      updateTopStats();
+    }
+
+    function applySettingsUI() {
+      const s = appState.settings;
+      document.documentElement.setAttribute("data-theme", s.theme || "light");
+      document.documentElement.setAttribute("data-accent", s.accent || "emerald");
+      document.documentElement.style.setProperty("--arabic-size", (s.arabicSize || 30) + "px");
+      document.documentElement.style.setProperty("--base-font", s.baseFont || "15px");
+
+      document.getElementById("childNameInput").value = s.childName || "";
+      document.getElementById("themeSelect").value = s.theme || "light";
+      document.getElementById("accentSelect").value = s.accent || "emerald";
+      document.getElementById("arabicSizeSlider").value = s.arabicSize || 30;
+      document.getElementById("arabicSizeLabel").textContent = (s.arabicSize || 30) + "px";
+      document.getElementById("baseFontSelect").value = s.baseFont || "15px";
+      document.getElementById("showTranslationSelect").value = s.showTranslation || "yes";
+      if (document.getElementById("sfxEnabledSelect")) document.getElementById("sfxEnabledSelect").value = s.sfxEnabled || "on";
+      renderDailyGoalWidget();
+      document.getElementById("reciterSelect").value = s.reciter || "ar.minshawimujawwad";
+
+      const name = s.childName ? s.childName : "Sahabat Qur'an";
+      document.getElementById("headerChildGreeting").textContent = `Semangat Murojaah, ${name}!`;
+      document.getElementById("mascotTitle").textContent = `Assalamu'alaikum, ${name}!`;
+      document.getElementById("lastBackupLabel").textContent = appState.lastBackupAt || "Belum pernah";
+
+      renderMascotSvg();
+      updateTopStats();
+    }
+
+    function saveSettingsFromForm() {
+      appState.settings.childName = document.getElementById("childNameInput").value.trim();
+      appState.settings.theme = document.getElementById("themeSelect").value;
+      appState.settings.accent = document.getElementById("accentSelect").value;
+      appState.settings.arabicSize = parseInt(document.getElementById("arabicSizeSlider").value, 10) || 30;
+      appState.settings.baseFont = document.getElementById("baseFontSelect").value;
+      appState.settings.showTranslation = document.getElementById("showTranslationSelect").value;
+      if (document.getElementById("sfxEnabledSelect")) appState.settings.sfxEnabled = document.getElementById("sfxEnabledSelect").value;
+      saveData();
+      applySettingsUI();
+      renderAyahList();
+    }
+
+    function saveSettingsFromQuick() {
+      appState.settings.reciter = document.getElementById("reciterSelect").value;
+      saveData();
+    }
+
+    function updateTopStats() {
+      document.getElementById("topStars").textContent = appState.stars || 0;
+      document.getElementById("topXp").textContent = appState.xp || 0;
+      document.getElementById("quizScoreBadge").textContent = `Skor Latihan: ${appState.quizScore || 0}`;
+    }
+
+    function renderMascotSvg() {
+      const holder = document.getElementById("mascotSvgHolder");
+      if (appState.settings.mascotGender === "girl") {
+        // Ilustrasi Faceless Anak Perempuan Berhijab
+        holder.innerHTML = `
+          <svg width="72" height="72" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="52" r="38" fill="#10B981" opacity="0.14"/>
+            <path d="M24 54C24 31 35 18 50 18C65 18 76 31 76 54C76 74 68 86 50 86C32 86 24 74 24 54Z" fill="#F472B6"/>
+            <path d="M31 48C31 35 39 27 50 27C61 27 69 35 69 48C69 59 61 67 50 67C39 67 31 59 31 48Z" fill="#FDE68A"/>
+            <path d="M26 78C30 68 40 65 50 65C60 65 70 68 74 78" fill="#EC4899"/>
+            <rect x="36" y="70" width="28" height="16" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="2.5"/>
+            <line x1="50" y1="70" x2="50" y2="86" stroke="#059669" stroke-width="2"/>
+          </svg>`;
+      } else {
+        // Ilustrasi Faceless Anak Laki-Laki Berpeci
+        holder.innerHTML = `
+          <svg width="72" height="72" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="52" r="38" fill="#10B981" opacity="0.14"/>
+            <rect x="32" y="18" width="36" height="15" rx="6" fill="#065F46"/>
+            <rect x="32" y="29" width="36" height="4" fill="#F59E0B"/>
+            <circle cx="50" cy="49" r="18" fill="#FDE68A"/>
+            <path d="M24 84C26 70 36 66 50 66C64 66 74 70 76 84" fill="#10B981"/>
+            <rect x="36" y="70" width="28" height="16" rx="4" fill="#FFFFFF" stroke="#065F46" stroke-width="2.5"/>
+            <line x1="50" y1="70" x2="50" y2="86" stroke="#065F46" stroke-width="2"/>
+          </svg>`;
+      }
+    }
+
+    function toggleMascotGender() {
+      appState.settings.mascotGender = appState.settings.mascotGender === "boy" ? "girl" : "boy";
+      saveData();
+      renderMascotSvg();
+      playSfx("pop");
+      interactMascot();
+    }
+
+    const MASCOT_QUOTES = [
+      "MasyaAllah! Membaca 1 huruf Al-Qur'an berpahala 10 kebaikan lho!",
+      "Yuk dengarkan bacaan Qori' anak dulu supaya panjang pendek mad-nya tepat!",
+      "Pelan-pelan dan tartil ya membacanya, Allah sayang anak yang rajin murojaah!",
+      "Sudah siap setoran hari ini? Bintang dan XP menunggumu!"
+    ];
+
+    function interactMascot() {
+      const box = document.getElementById("mascotAvatarBox");
+      box.classList.remove("mascot-bounce");
+      void box.offsetWidth;
+      box.classList.add("mascot-bounce");
+      playSfx("pop");
+      const q = MASCOT_QUOTES[Math.floor(Math.random() * MASCOT_QUOTES.length)];
+      document.getElementById("mascotSpeech").textContent = q;
+    }
+
+    /* =========================================================================
+       6. NAVIGASI TAB & MODAL HELPER
+       ========================================================================= */
+    function switchTab(tabName) {
+      stopRangeAudio();
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(btn => btn.classList.remove("active"));
+
+      const targetSec = document.getElementById("tab-" + tabName);
+      const targetBtn = document.querySelector(`.nav-item[data-tab="${tabName}"]`);
+      if (targetSec) targetSec.classList.add("active");
+      if (targetBtn) targetBtn.classList.add("active");
+
+      if (tabName === "latihan") initGameRound();
+      if (tabName === "setoran") initSetoranView();
+      if (tabName === "nilai") renderNilaiAndMap();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    /* =========================================================================
+       7. PEMILIHAN 30 JUZ, 114 SURAH, RENTANG AYAT & API AL-QUR'AN
+       ========================================================================= */
+    function initJuzAndSurahDropdowns() {
+      const juzSel = document.getElementById("juzFilter");
+      for (let j = 1; j <= 30; j++) {
+        const opt = document.createElement("option");
+        opt.value = String(j);
+        opt.textContent = `Juz ${j}`;
+        juzSel.appendChild(opt);
+      }
+
+      const manualSel = document.getElementById("manualMemSurah");
+      SURAH_LIST.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = String(s.n);
+        opt.textContent = `${s.n}. ${s.name} (${s.ayahs} Ayat)`;
+        manualSel.appendChild(opt);
+      });
+
+      populateSurahDropdown();
+    }
+
+    function getSurahMemorizedCount(surahNum) {
+      const arr = appState.memorizedMap[String(surahNum)];
+      return Array.isArray(arr) ? arr.length : 0;
+    }
+
+    function populateSurahDropdown() {
+      const juzVal = document.getElementById("juzFilter").value;
+      const memVal = document.getElementById("memFilter").value;
+      const surahSel = document.getElementById("surahSelect");
+      const prevSelected = parseInt(surahSel.value, 10) || currentSurahNum;
+
+      surahSel.innerHTML = "";
+      let totalTuntas = 0;
+      SURAH_LIST.forEach(s => {
+        if (getSurahMemorizedCount(s.n) >= s.ayahs) totalTuntas++;
+      });
+      document.getElementById("surahProgressBadge").textContent = `${totalTuntas}/114 Tuntas`;
+
+      const filtered = SURAH_LIST.filter(s => {
+        const passJuz = juzVal === "all" || s.juz.includes(parseInt(juzVal, 10));
+        const doneCount = getSurahMemorizedCount(s.n);
+        let passMem = true;
+        if (memVal === "memorized") passMem = doneCount >= s.ayahs;
+        if (memVal === "inprogress") passMem = doneCount > 0 && doneCount < s.ayahs;
+        return passJuz && passMem;
+      });
+
+      const listToUse = filtered.length ? filtered : SURAH_LIST;
+      listToUse.forEach(s => {
+        const done = getSurahMemorizedCount(s.n);
+        const tag = done >= s.ayahs ? " ✅" : done > 0 ? ` (${done}/${s.ayahs})` : "";
+        const opt = document.createElement("option");
+        opt.value = String(s.n);
+        opt.textContent = `${s.n}. ${s.name} — ${s.ar} (${s.ayahs} Ayat)${tag}`;
+        surahSel.appendChild(opt);
+      });
+
+      if (listToUse.some(s => s.n === prevSelected)) {
+        surahSel.value = String(prevSelected);
+      } else {
+        surahSel.value = String(listToUse[0].n);
+      }
+      onSurahChange();
+    }
+
+    function onJuzChange() {
+      populateSurahDropdown();
+    }
+
+    function onSurahChange() {
+      const num = parseInt(document.getElementById("surahSelect").value, 10) || 1;
+      currentSurahNum = num;
+      const info = SURAH_LIST.find(s => s.n === num) || SURAH_LIST[0];
+
+      const startIn = document.getElementById("startAyahInput");
+      const endIn = document.getElementById("endAyahInput");
+      startIn.max = info.ayahs;
+      endIn.max = info.ayahs;
+      startIn.value = 1;
+      endIn.value = Math.min(info.ayahs, 10);
+
+      currentRangeStart = 1;
+      currentRangeEnd = parseInt(endIn.value, 10);
+      setoranEvaluations = {};
+      fetchSurahData(num);
+    }
+
+    function onRangeChange() {
+      const info = SURAH_LIST.find(s => s.n === currentSurahNum) || SURAH_LIST[0];
+      let s = Math.max(1, Math.min(info.ayahs, parseInt(document.getElementById("startAyahInput").value, 10) || 1));
+      let e = Math.max(s, Math.min(info.ayahs, parseInt(document.getElementById("endAyahInput").value, 10) || s));
+      document.getElementById("startAyahInput").value = s;
+      document.getElementById("endAyahInput").value = e;
+      currentRangeStart = s;
+      currentRangeEnd = e;
+      renderAyahList();
+    }
+
+    function applyPresetRange(mode) {
+      const info = SURAH_LIST.find(s => s.n === currentSurahNum) || SURAH_LIST[0];
+      if (mode === "all") {
+        currentRangeStart = 1;
+        currentRangeEnd = info.ayahs;
+      } else if (mode === "1-5") {
+        currentRangeStart = 1;
+        currentRangeEnd = Math.min(5, info.ayahs);
+      } else if (mode === "1-10") {
+        currentRangeStart = 1;
+        currentRangeEnd = Math.min(10, info.ayahs);
+      }
+      document.getElementById("startAyahInput").value = currentRangeStart;
+      document.getElementById("endAyahInput").value = currentRangeEnd;
+      renderAyahList();
+    }
+
+    async function fetchSurahData(surahNum) {
+      const container = document.getElementById("ayahListContainer");
+      container.innerHTML = `<p style="text-align:center; color:var(--text-muted);">⏳ Mengambil ayat Al-Qur'an...</p>`;
+
+      try {
+        const [arRes, idRes] = await Promise.all([
+          fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-simple-enhanced`),
+          fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/id.indonesian`)
+        ]);
+        const arJson = await arRes.json();
+        const idJson = await idRes.json();
+
+        if (arJson.code === 200 && idJson.code === 200) {
+          loadedSurahAyahs = arJson.data.ayahs.map((a, idx) => ({
+            numberInSurah: a.numberInSurah,
+            globalNumber: a.number,
+            text: a.text,
+            translation: (idJson.data.ayahs[idx] && idJson.data.ayahs[idx].text) || ""
+          }));
+        } else {
+          throw new Error("Respon API tidak valid");
+        }
+      } catch (err) {
+        if (OFFLINE_FALLBACK[surahNum]) {
+          loadedSurahAyahs = OFFLINE_FALLBACK[surahNum];
+        } else {
+          const info = SURAH_LIST.find(s => s.n === surahNum) || SURAH_LIST[0];
+          loadedSurahAyahs = Array.from({ length: info.ayahs }, (_, i) => ({
+            numberInSurah: i + 1,
+            globalNumber: i + 1,
+            text: `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ (${info.name} : ${i + 1})`,
+            translation: "Aktifkan koneksi internet untuk memuat teks Arab & terjemahan lengkap surah ini."
+          }));
+        }
+      }
+      renderAyahList();
+    }
+
+    function getActiveRangeAyahs() {
+      return loadedSurahAyahs.filter(a => a.numberInSurah >= currentRangeStart && a.numberInSurah <= currentRangeEnd);
+    }
+
+    /* =========================================================================
+       8. ENGINE ANALISIS TAJWID OTOMATIS PER AYAT
+       ========================================================================= */
+    function analyzeTajwidRules(arabicText) {
+      const rules = [];
+      const raw = String(arabicText || "");
+      // Normalisasi karakter Arab standar (quran-simple-enhanced) + hapus tanda waqaf/dekoratif
+      const s = raw
+        .replace(/[\u06D6-\u06ED\u0640]/g, "")
+        .replace(/[\u0671]/g, "ا");
+
+      const h = "[\u064E-\u0652]"; // fathah, kasrah, dhammah, sukun
+      const sh = "\u0651"; // tasydid
+
+      // 1. Ghunnah Musyaddadah: Nun atau Mim bertasydid
+      if (new RegExp("[نم]" + h + "*" + sh + h + "*").test(s)) {
+        rules.push({
+          name: "Ghunnah Musyaddadah (2 Harakat)",
+          desc: "Tahan suara berdengung di pangkal hidung selama 2 ketukan pada huruf Nun (نّ) atau Mim (مّ) bertasydid."
+        });
+      }
+
+      // 2. Mad Wajib / Jaiz: Tanda maddah (~ / ٓ) atau huruf mad diikuti hamzah
+      if (/\u0653|~/.test(s) || new RegExp("[اوي]" + h + "*\s*[ءأإؤئ]").test(s)) {
+        rules.push({
+          name: "Mad Wajib / Jaiz (4–5 Harakat)",
+          desc: "Panjangkan bacaan 4 sampai 5 ketukan pada tanda mad atau pertemuan huruf mad dengan hamzah."
+        });
+      }
+
+      // 3. Qalqalah: huruf ق ط ب ج د bersukun (ْ) atau di akhir ayat/waqaf
+      if (new RegExp("[قطبجد]" + h + "*" + "\u0652").test(s) || new RegExp("[قطبجد][\u064E-\u0650\u064B-\u064D" + sh + "]*\s*$").test(s.trim())) {
+        rules.push({
+          name: "Qalqalah (Pantulan Suara)",
+          desc: "Pantulkan bunyi huruf ق ط ب ج د yang berharakat sukun atau diwaqafkan dengan jelas."
+        });
+      }
+
+      // Nun sukun (نْ atau ن tanpa harakat vokal) dan Tanwin (ً ٌ ٍ)
+      const nunSukun = "ن(?:\u0652|(?![\u064E-\u0651\u064B-\u064D]))";
+      const tanwin = "[\u064B-\u064D]" + sh + "?";
+
+      // 4. Ikhfa Haqiqi: Nun sukun / Tanwin + ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك
+      const ikhfa = "[تثجدذزسشصضطظفقك]";
+      if (new RegExp("(?:" + nunSukun + "|" + tanwin + ")\s*" + ikhfa).test(s)) {
+        rules.push({
+          name: "Ikhfa Haqiqi (2 Harakat)",
+          desc: "Samarkan bunyi Nun mati atau Tanwin disertai dengung ringan selama 2 ketukan."
+        });
+      }
+
+      // 5. Idgham Bighunnah: Nun sukun / Tanwin + ي ن م و
+      const bighunnah = "[ينمو]";
+      if (new RegExp("(?:" + nunSukun + "|" + tanwin + ")\s*" + bighunnah).test(s)) {
+        rules.push({
+          name: "Idgham Bighunnah (2 Harakat)",
+          desc: "Leburkan bunyi Nun mati atau Tanwin ke huruf ي ن م و berikutnya sambil berdengung 2 ketukan."
+        });
+      }
+
+      // 6. Idgham Bilaghunnah: Nun sukun / Tanwin + ل ر
+      const bilaghunnah = "[لر]";
+      if (new RegExp("(?:" + nunSukun + "|" + tanwin + ")\s*" + bilaghunnah).test(s)) {
+        rules.push({
+          name: "Idgham Bilaghunnah (Tanpa Dengung)",
+          desc: "Leburkan bacaan ke huruf Lam (ل) atau Ra (ر) tanpa disertai dengung."
+        });
+      }
+
+      // 7. Izhar Halqi: Nun sukun / Tanwin + ء أ إ ؤ ئ هـ ع ح غ خ
+      const izhar = "[ءأإؤئههعحغخ]";
+      if (new RegExp("(?:" + nunSukun + "|" + tanwin + ")\s*" + izhar).test(s)) {
+        rules.push({
+          name: "Izhar Halqi (Jelas Tanpa Dengung)",
+          desc: "Baca bunyi Nun mati atau Tanwin dengan jelas di tenggorokan tanpa dengung."
+        });
+      }
+
+      // 8. Mad Thabi'i: fathah + alif, kasrah + ya sukun, dhammah + waw sukun
+      if (
+        new RegExp("\u064E" + sh + "?\s*ا").test(s) ||
+        new RegExp("\u0650" + sh + "?\s*ي\u0652").test(s) ||
+        new RegExp("\u064F" + sh + "?\s*و\u0652").test(s)
+      ) {
+        rules.push({
+          name: "Mad Thabi'i (2 Harakat)",
+          desc: "Panjangkan bacaan tepat 2 ketukan pada huruf Mad (ا ، وْ ، يْ)."
+        });
+      }
+
+      if (!rules.length) {
+        rules.push({
+          name: "Harakat & Makhraj Dasar",
+          desc: "Baca setiap huruf sesuai harakatnya dengan jelas dan tartil."
+        });
+      }
+      return rules;
+    }
+
+    function renderAyahList() {
+      const info = SURAH_LIST.find(s => s.n === currentSurahNum) || SURAH_LIST[0];
+      const ayahs = getActiveRangeAyahs();
+      document.getElementById("activeSurahHeading").textContent = `Surah ${info.name} (Ayat ${currentRangeStart}–${currentRangeEnd})`;
+      document.getElementById("rangeCountBadge").textContent = `${ayahs.length} Ayat`;
+
+      const memArr = appState.memorizedMap[String(currentSurahNum)] || [];
+      const showTrans = appState.settings.showTranslation === "yes";
+      const container = document.getElementById("ayahListContainer");
+
+      container.innerHTML = ayahs.map(a => {
+        const isMem = memArr.includes(a.numberInSurah);
+        const tajwids = analyzeTajwidRules(a.text).slice(0, 4);
+        return `
+          <div class="ayah-box ${isMem ? "memorized" : ""}" id="ayah-card-${a.numberInSurah}">
+            <div class="ayah-top">
+              <span class="ayah-num-badge">Ayat ${a.numberInSurah}</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-soft btn-sm" onclick="playSingleAyah(${a.globalNumber}, ${a.numberInSurah})">🔊 Dengarkan</button>
+                <button class="btn ${isMem ? "btn-primary" : "btn-soft"} btn-sm" onclick="toggleAyahMemorized(${currentSurahNum}, ${a.numberInSurah})">
+                  ${isMem ? "✓ Sudah Hafal" : "○ Tandai Hafal"}
+                </button>
+              </div>
+            </div>
+            <div class="arabic-text ${isBlurMode ? "blur-ayah" : ""}" onclick="this.classList.toggle('revealed')">${a.text}</div>
+            ${showTrans ? `<div class="translation-text">${a.translation}</div>` : ""}
+            <div class="tajwid-pills">
+              ${tajwids.map(t => `<span class="tajwid-chip">📌 ${t.name}</span>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleBlurMode() {
+      isBlurMode = !isBlurMode;
+      document.getElementById("toggleBlurBtn").textContent = isBlurMode ? "👁️ Tampilkan Ayat" : "🙈 Mode Uji Hafalan";
+      renderAyahList();
+    }
+
+    /* =========================================================================
+       9. AUDIO QORI' ANAK & MUALLIM
+       ========================================================================= */
+    function getAudioUrls(item) {
+      const reciter = document.getElementById("reciterSelect").value || "ar.minshawimujawwad";
+      const globalNum = item.globalNumber;
+      const surahNum = item.surahNumber || currentSurahNum;
+      const ayahNum = item.numberInSurah;
+      const sPad = String(surahNum).padStart(3, "0");
+      const aPad = String(ayahNum).padStart(3, "0");
+
+      if (reciter === "minshawi_child") {
+        return [
+          `https://everyayah.com/data/Minshawy_Murattal_128kbps/${sPad}${aPad}.mp3`,
+          `https://everyayah.com/data/Minshawy_Mujawwad_128kbps/${sPad}${aPad}.mp3`,
+          `https://cdn.islamic.network/quran/audio/128/ar.minshawimujawwad/${globalNum}.mp3`
+        ];
+      }
+
+      const urls = [
+        `https://cdn.islamic.network/quran/audio/128/${reciter}/${globalNum}.mp3`,
+        `https://everyayah.com/data/Minshawy_Mujawwad_128kbps/${sPad}${aPad}.mp3`
+      ];
+      if (reciter === "ar.husarymujawwad") {
+        urls.splice(1, 0, `https://everyayah.com/data/Husary_128kbps/${sPad}${aPad}.mp3`);
+      } else if (reciter === "ar.alafasy") {
+        urls.splice(1, 0, `https://everyayah.com/data/Alafasy_128kbps/${sPad}${aPad}.mp3`);
+      }
+      return urls;
+    }
+
+    function updateAudioSpeed() {
+      const spd = parseFloat(document.getElementById("speedSelect").value) || 1;
+      rangeAudioObj.playbackRate = spd;
+    }
+
+    function playAudioWithFallback(item, onFinish, onErrorToast) {
+      const urls = getAudioUrls(item);
+      let attempt = 0;
+      let settled = false;
+
+      rangeAudioObj.onloadedmetadata = () => {
+        updateAudioSpeed();
+      };
+      rangeAudioObj.onplay = () => {
+        updateAudioSpeed();
+      };
+      rangeAudioObj.onended = () => {
+        if (settled) return;
+        settled = true;
+        if (onFinish) onFinish();
+      };
+
+      const tryNextUrl = () => {
+        if (attempt >= urls.length) {
+          if (!settled) {
+            settled = true;
+            if (onErrorToast) onErrorToast();
+          }
+          return;
+        }
+        const url = urls[attempt++];
+        rangeAudioObj.onerror = () => {
+          tryNextUrl();
+        };
+        rangeAudioObj.src = url;
+        rangeAudioObj.load();
+        const playPromise = rangeAudioObj.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            tryNextUrl();
+          });
+        }
+      };
+
+      tryNextUrl();
+    }
+
+    function playSingleAyah(globalNum, ayahInSurah) {
+      stopRangeAudio();
+      document.querySelectorAll(".ayah-box").forEach(b => b.classList.remove("playing"));
+      const card = document.getElementById("ayah-card-" + ayahInSurah);
+      if (card) card.classList.add("playing");
+
+      const item = loadedSurahAyahs.find(a => a.numberInSurah === ayahInSurah) || {
+        globalNumber: globalNum,
+        numberInSurah: ayahInSurah,
+        surahNumber: currentSurahNum
+      };
+
+      playAudioWithFallback(
+        { ...item, surahNumber: currentSurahNum },
+        () => {
+          if (card) card.classList.remove("playing");
+        },
+        () => {
+          if (card) card.classList.remove("playing");
+          showToast("⚠️ Audio Qori' gagal dimuat dari server. Coba pilih Qori' lain atau periksa jaringan.");
+        }
+      );
+    }
+
+    function playRangeAudio() {
+      const ayahs = getActiveRangeAyahs();
+      const repeatCount = parseInt(document.getElementById("repeatSelect").value, 10) || 1;
+      if (!ayahs.length) return;
+
+      stopRangeAudio();
+      playQueue = [];
+      ayahs.forEach(a => {
+        for (let r = 0; r < repeatCount; r++) {
+          playQueue.push({ ...a, surahNumber: currentSurahNum });
+        }
+      });
+
+      isPlayingRange = true;
+      playQueueIdx = 0;
+      document.getElementById("playRangeBtn").textContent = "🔊 Memutar...";
+      playNextInQueue();
+    }
+
+    function playNextInQueue() {
+      if (!isPlayingRange || playQueueIdx >= playQueue.length) {
+        stopRangeAudio();
+        return;
+      }
+      const item = playQueue[playQueueIdx];
+      document.querySelectorAll(".ayah-box").forEach(b => b.classList.remove("playing"));
+      const card = document.getElementById("ayah-card-" + item.numberInSurah);
+      if (card) {
+        card.classList.add("playing");
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      playAudioWithFallback(
+        item,
+        () => {
+          playQueueIdx++;
+          playNextInQueue();
+        },
+        () => {
+          stopRangeAudio();
+          showToast("⚠️ Gagal memutar audio Qori'. Coba ganti Qori' atau cek blokir jaringan.");
+        }
+      );
+    }
+
+    function stopRangeAudio() {
+      isPlayingRange = false;
+      rangeAudioObj.onerror = null;
+      rangeAudioObj.onended = null;
+      rangeAudioObj.pause();
+      rangeAudioObj.currentTime = 0;
+      document.querySelectorAll(".ayah-box").forEach(b => b.classList.remove("playing"));
+      document.getElementById("playRangeBtn").textContent = "▶️ Putar Rentang Ayat";
+    }
+
+    /* =========================================================================
+       10. ARENA LATIHAN GAME (SAMBUNG AYAT & SUSUN KATA)
+       ========================================================================= */
+    function setGameMode(mode) {
+      gameMode = mode;
+      document.getElementById("modeSambungBtn").className = mode === "sambung" ? "btn btn-primary" : "btn btn-soft";
+      document.getElementById("modeSusunBtn").className = mode === "susun" ? "btn btn-primary" : "btn btn-soft";
+      initGameRound();
+    }
+
+    function initGameRound() {
+      const area = document.getElementById("gamePlayArea");
+      const ayahs = getActiveRangeAyahs();
+      if (!ayahs.length) {
+        area.innerHTML = `<p style="color:var(--text-muted);">Pilih surah di tab Murojaah terlebih dahulu.</p>`;
+        return;
+      }
+
+      if (gameMode === "sambung") {
+        const pool = loadedSurahAyahs.length >= 2 ? loadedSurahAyahs : ayahs;
+        const idx = Math.floor(Math.random() * Math.max(1, pool.length - 1));
+        const promptAyah = pool[idx];
+        const nextAyah = pool[idx + 1] || pool[0];
+        currentGameAnswer = nextAyah.text;
+
+        const distractors = pool.filter(a => a.numberInSurah !== nextAyah.numberInSurah).sort(() => 0.5 - Math.random()).slice(0, 2);
+        const options = [nextAyah, ...distractors].sort(() => 0.5 - Math.random());
+
+        area.innerHTML = `
+          <div style="background:var(--bg-soft); padding:12px; border-radius:16px; margin-bottom:12px;">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">
+              Lanjutkan setelah Ayat ${promptAyah.numberInSurah} ini:
+            </div>
+            <div class="arabic-text">${promptAyah.text}</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${options.map(opt => `
+              <button class="ayah-box" style="text-align:right; cursor:pointer; width:100%;" onclick="checkSambungAnswer(this, ${opt.numberInSurah === nextAyah.numberInSurah})">
+                <div class="arabic-text" style="font-size:1.35rem;">${opt.text}</div>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        const target = ayahs[Math.floor(Math.random() * ayahs.length)];
+        const words = target.text.split(/\s+/).filter(Boolean);
+        currentGameAnswer = words.join(" ");
+        selectedWordTiles = [];
+        const shuffled = [...words].sort(() => 0.5 - Math.random());
+
+        area.innerHTML = `
+          <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">
+            Susun kembali potongan kata Ayat ${target.numberInSurah} secara berurutan (dari kanan ke kiri):
+          </div>
+          <div class="word-answer" id="wordAnswerBox"></div>
+          <div class="word-bank" id="wordBankBox">
+            ${shuffled.map((w, i) => `<span class="word-tile" data-idx="${i}" onclick="pickWordTile(this, '${w.replace(/'/g, "\'")}')">${w}</span>`).join("")}
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" style="flex:1;" onclick="checkSusunAnswer()">✅ Periksa Susunan</button>
+            <button class="btn btn-soft" onclick="initGameRound()">🔄 Soal Baru</button>
+          </div>
+        `;
+      }
+    }
+
+    function checkSambungAnswer(btnEl, isCorrect) {
+      if (isCorrect) {
+        btnEl.style.borderColor = "var(--primary)";
+        btnEl.style.background = "var(--primary-light)";
+        appState.quizScore += 10;
+        appState.xp += 15;
+        saveData();
+        playSfx("correct");
+        showToast("🎉 MasyaAllah Benar! +15 XP");
+        setTimeout(initGameRound, 900);
+      } else {
+        btnEl.style.borderColor = "var(--danger)";
+        btnEl.style.background = "var(--danger-light)";
+        playSfx("wrong");
+        showToast("❌ Belum tepat, coba perhatikan akhir ayatnya ya!");
+      }
+    }
+
+    function pickWordTile(el, word) {
+      if (el.style.visibility === "hidden") return;
+      el.style.visibility = "hidden";
+      selectedWordTiles.push({ word, el });
+      renderSelectedWordTiles();
+    }
+
+    function renderSelectedWordTiles() {
+      const box = document.getElementById("wordAnswerBox");
+      if (!box) return;
+      box.innerHTML = selectedWordTiles.map((item, idx) => `
+        <span class="word-tile" onclick="removeSelectedWordTile(${idx})">${item.word}</span>
+      `).join("");
+    }
+
+    function removeSelectedWordTile(idx) {
+      const removed = selectedWordTiles.splice(idx, 1)[0];
+      if (removed && removed.el) removed.el.style.visibility = "visible";
+      renderSelectedWordTiles();
+    }
+
+    function checkSusunAnswer() {
+      const userSentence = selectedWordTiles.map(x => x.word).join(" ");
+      if (userSentence === currentGameAnswer) {
+        appState.quizScore += 15;
+        appState.xp += 20;
+        saveData();
+        playSfx("correct");
+        showToast("🌟 Hebat! Susunan ayat tepat sekali! +20 XP");
+        setTimeout(initGameRound, 950);
+      } else {
+        playSfx("wrong");
+        showToast("❌ Urutan kata masih tertukar, ketuk kata di kotak atas untuk mengoreksi.");
+      }
+    }
+
+    /* =========================================================================
+       11. SETORAN SUARA ANAK & PENILAIAN OTOMATIS KETAT PER AYAT
+       ========================================================================= */
+    function initSetoranView() {
+      const ayahs = getActiveRangeAyahs();
+      if (!ayahs.length) return;
+      if (!ayahs.some(a => a.numberInSurah === setoranActiveAyah)) {
+        setoranActiveAyah = ayahs[0].numberInSurah;
+      }
+      renderSetoranAyahCard();
+      renderSetoranAyahGrid();
+    }
+
+    function estimateTargetDurationSeconds(arabicText) {
+      // Hitung estimasi durasi minimal berdasarkan jumlah huruf berharakat + bobot Mad & Ghunnah
+      const cleanLetters = arabicText.replace(/[^ء-ي]/g, "").length;
+      const madCount = (arabicText.match(/ٓ/g) || []).length;
+      const ghunnahCount = (arabicText.match(/[نم]ّ/g) || []).length;
+      const baseSec = cleanLetters * 0.14 + madCount * 0.9 + ghunnahCount * 0.45;
+      return Math.max(2.2, Math.round(baseSec * 10) / 10);
+    }
+
+    function renderSetoranAyahCard() {
+      const info = SURAH_LIST.find(s => s.n === currentSurahNum) || SURAH_LIST[0];
+      const ayahs = getActiveRangeAyahs();
+      const idx = ayahs.findIndex(a => a.numberInSurah === setoranActiveAyah);
+      const current = ayahs[idx >= 0 ? idx : 0];
+      if (!current) return;
+
+      setoranActiveAyah = current.numberInSurah;
+      document.getElementById("setoranProgressBadge").textContent = `Ayat ${idx + 1} / ${ayahs.length}`;
+      document.getElementById("setoranAyahTitle").textContent = `${info.name} : Ayat ${current.numberInSurah}`;
+      document.getElementById("setoranArabicText").textContent = current.text;
+      document.getElementById("setoranTranslationText").textContent = current.translation;
+
+      const minDur = estimateTargetDurationSeconds(current.text);
+      document.getElementById("targetMinDuration").textContent = `${minDur.toFixed(1)} dtk`;
+
+      // Bedah Tajwid pada kartu setoran
+      const rules = analyzeTajwidRules(current.text);
+      document.getElementById("setoranTajwidList").innerHTML = rules.map(r => `
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:0.78rem;">
+          <strong style="color:var(--primary-dark);">${r.name}</strong>
+          <div style="color:var(--text-muted); margin-top:2px;">${r.desc}</div>
+        </div>
+      `).join("");
+
+      // Tampilkan data evaluasi jika ayat ini sudah pernah direkam/dinilai
+      const ev = setoranEvaluations[current.numberInSurah];
+      const playbackWrap = document.getElementById("childPlaybackWrap");
+      if (ev && ev.audioUrl) {
+        playbackWrap.style.display = "block";
+        document.getElementById("childAudioPlayer").src = ev.audioUrl;
+        document.getElementById("downloadRecLink").href = ev.audioUrl;
+      } else {
+        playbackWrap.style.display = "none";
+      }
+
+      if (ev) {
+        document.getElementById("setoranAyahStatusBadge").className = ev.score >= 80 ? "badge badge-success" : ev.score >= 60 ? "badge badge-warn" : "badge badge-danger";
+        document.getElementById("setoranAyahStatusBadge").textContent = `Nilai: ${ev.score}`;
+        document.getElementById("subScoreAccuracy").textContent = ev.accuracy + "%";
+        document.getElementById("subScoreTajwid").textContent = ev.tajwid + "%";
+        document.getElementById("subScoreFluency").textContent = ev.fluency + "%";
+        document.getElementById("autoFeedbackBox").innerHTML = ev.feedback;
+        document.getElementById("finalAyahScoreBig").textContent = ev.score;
+      } else {
+        document.getElementById("setoranAyahStatusBadge").className = "badge badge-warn";
+        document.getElementById("setoranAyahStatusBadge").textContent = "Belum Dinilai";
+        document.getElementById("subScoreAccuracy").textContent = "-";
+        document.getElementById("subScoreTajwid").textContent = "-";
+        document.getElementById("subScoreFluency").textContent = "-";
+        document.getElementById("autoFeedbackBox").textContent = "Belum ada rekaman pada ayat ini. Rekam bacaan atau atur nilai orang tua di bawah.";
+        document.getElementById("finalAyahScoreBig").textContent = document.getElementById("parentScoreSlider").value;
+      }
+    }
+
+    function prevSetoranAyah() {
+      const ayahs = getActiveRangeAyahs();
+      const idx = ayahs.findIndex(a => a.numberInSurah === setoranActiveAyah);
+      if (idx > 0) {
+        setoranActiveAyah = ayahs[idx - 1].numberInSurah;
+        renderSetoranAyahCard();
+        renderSetoranAyahGrid();
+      }
+    }
+
+    function nextSetoranAyah() {
+      const ayahs = getActiveRangeAyahs();
+      const idx = ayahs.findIndex(a => a.numberInSurah === setoranActiveAyah);
+      if (idx >= 0 && idx < ayahs.length - 1) {
+        setoranActiveAyah = ayahs[idx + 1].numberInSurah;
+        renderSetoranAyahCard();
+        renderSetoranAyahGrid();
+      }
+    }
+
+    function playSingleSetoranReference() {
+      const current = getActiveRangeAyahs().find(a => a.numberInSurah === setoranActiveAyah);
+      if (current) playSingleAyah(current.globalNumber, current.numberInSurah);
+    }
+
+    async function toggleRecording() {
+      if (isRecording) {
+        stopRecording();
+      } else {
+        await startRecording();
+      }
+    }
+
+    async function startRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("⚠️ Browser ini tidak mendukung akses mikrofon.");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        liveTranscript = "";
+        activeAudioFrames = 0;
+        totalAudioFrames = 0;
+
+        // AudioContext untuk mengukur tingkat suara aktif (RMS) agar gumaman/hening terdeteksi
+        try {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const source = audioCtx.createMediaStreamSource(stream);
+          analyserNode = audioCtx.createAnalyser();
+          analyserNode.fftSize = 256;
+          source.connect(analyserNode);
+        } catch (e) {
+          analyserNode = null;
+        }
+
+        // SpeechRecognition Bahasa Arab (ar-SA) jika didukung browser
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          try {
+            speechRecognizer = new SpeechRec();
+            speechRecognizer.lang = "ar-SA";
+            speechRecognizer.continuous = true;
+            speechRecognizer.interimResults = true;
+            speechRecognizer.onresult = (event) => {
+              let txt = "";
+              for (let i = 0; i < event.results.length; i++) {
+                txt += " " + event.results[i][0].transcript;
+              }
+              liveTranscript = txt.trim();
+            };
+            speechRecognizer.start();
+          } catch (e) {
+            speechRecognizer = null;
+          }
+        }
+
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          if (speechRecognizer) {
+            try { speechRecognizer.stop(); } catch (e) {}
+          }
+          if (audioCtx) {
+            try { audioCtx.close(); } catch (e) {}
+          }
+          const durationSec = Math.max(0.5, (Date.now() - recStartTime) / 1000);
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          const audioUrl = URL.createObjectURL(blob);
+          evaluateRecordedAyah(durationSec, audioUrl, liveTranscript);
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+        playSfx("recStart");
+        recStartTime = Date.now();
+        document.getElementById("micRecordBtn").classList.add("recording");
+        document.getElementById("micRecordBtn").textContent = "⏹️";
+        document.getElementById("recStatusLabel").textContent = "Sedang merekam... Ketuk kotak merah jika selesai membaca";
+
+        recTimerInterval = setInterval(() => {
+          const sec = Math.floor((Date.now() - recStartTime) / 1000);
+          const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+          const ss = String(sec % 60).padStart(2, "0");
+          document.getElementById("recTimer").textContent = `${mm}:${ss}`;
+          animateWaveform();
+        }, 120);
+      } catch (err) {
+        showToast("⚠️ Izin mikrofon ditolak atau tidak tersedia.");
+      }
+    }
+
+    function animateWaveform() {
+      const bars = document.querySelectorAll("#waveformBars .wave-bar");
+      let level = 0.25;
+      if (analyserNode) {
+        const data = new Uint8Array(analyserNode.frequencyBinCount);
+        analyserNode.getByteFrequencyData(data);
+        const avg = data.reduce((s, v) => s + v, 0) / data.length;
+        level = Math.min(1, avg / 75);
+        totalAudioFrames++;
+        if (avg > 12) activeAudioFrames++;
+      } else {
+        level = 0.3 + Math.random() * 0.6;
+      }
+
+      bars.forEach(b => {
+        const h = Math.max(6, Math.round((8 + Math.random() * 22) * Math.max(0.25, level)));
+        b.style.height = h + "px";
+      });
+    }
+
+    function stopRecording() {
+      if (!isRecording) return;
+      isRecording = false;
+      clearInterval(recTimerInterval);
+      document.getElementById("micRecordBtn").classList.remove("recording");
+      document.getElementById("micRecordBtn").textContent = "🎙️";
+      document.getElementById("recStatusLabel").textContent = "Menganalisis ketepatan lafal & panjang Tajwid...";
+      document.querySelectorAll("#waveformBars .wave-bar").forEach(b => (b.style.height = "8px"));
+
+      playSfx("recStop");
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+    }
+
+    function normalizeArabicForCompare(str) {
+      return String(str || "")
+        .replace(/[ً-ٰٟۖ-ۭـ]/g, "")
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/[^ء-ي\s]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function levenshteinSimilarity(a, b) {
+      if (!a && !b) return 1;
+      if (!a || !b) return 0;
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return Math.max(0, 1 - dp[m][n] / Math.max(m, n));
+    }
+
+    function evaluateRecordedAyah(durationSec, audioUrl, transcript) {
+      const current = getActiveRangeAyahs().find(a => a.numberInSurah === setoranActiveAyah);
+      if (!current) return;
+
+      const minDur = estimateTargetDurationSeconds(current.text);
+      const voiceRatio = totalAudioFrames > 0 ? activeAudioFrames / totalAudioFrames : 0.6;
+
+      // 1. Skor Kelancaran & Keaktifan Suara (Ketat terhadap rekaman kosong / terlalu singkat)
+      let fluencyScore = 100;
+      const notes = [];
+      if (voiceRatio < 0.22) {
+        fluencyScore = 25;
+        notes.push("⚠️ Suara bacaan nyaris tidak terdengar / terlalu pelan di mikrofon.");
+      } else if (voiceRatio < 0.4) {
+        fluencyScore -= 25;
+        notes.push("ℹ️ Banyak jeda hening saat membaca, coba baca lebih lancar.");
+      }
+
+      // 2. Skor Panjang Tajwid (Mad & Ghunnah berdasarkan kecukupan durasi harakat)
+      let tajwidScore = 95;
+      const durRatio = durationSec / minDur;
+      if (durRatio < 0.55) {
+        tajwidScore = Math.max(20, Math.round(durRatio * 75));
+        notes.push(`⚠️ Bacaan terlalu cepat (${durationSec.toFixed(1)} dtk dari target minimal ${minDur.toFixed(1)} dtk). Panjang Mad & Ghunnah terpotong.`);
+      } else if (durRatio < 0.85) {
+        tajwidScore = Math.round(65 + (durRatio - 0.55) * 80);
+        notes.push(`ℹ️ Sedikit terburu-buru (${durationSec.toFixed(1)} dtk), sempurnakan panjang Mad 2–5 harakat.`);
+      } else if (durRatio > 2.6) {
+        tajwidScore = 72;
+        notes.push("ℹ️ Durasi bacaan terlalu panjang/terputus-putus.");
+      } else {
+        notes.push(`✅ Tempo bacaan (${durationSec.toFixed(1)} dtk) sesuai standar panjang harakat Tajwid.`);
+      }
+
+      // 3. Skor Ketepatan Lafal Arab (Strict Levenshtein matching jika speech recognition menangkap teks)
+      let accuracyScore = 0;
+      const targetNorm = normalizeArabicForCompare(current.text);
+      const spokenNorm = normalizeArabicForCompare(transcript);
+
+      if (spokenNorm.length > 0) {
+        const sim = levenshteinSimilarity(targetNorm, spokenNorm);
+        accuracyScore = Math.round(sim * 100);
+        if (accuracyScore < 55) {
+          notes.unshift(`❌ Lafal terdeteksi tidak sesuai ayat target (Kemiripan ${accuracyScore}%). Bacaan terbaca: "${transcript}"`);
+        } else if (accuracyScore < 82) {
+          notes.unshift(`⚠️ Sebagian kata kurang tepat (Kemiripan ${accuracyScore}%). Periksa kembali makhraj & harakat.`);
+        } else {
+          notes.unshift(`✅ Lafal Arab cocok dengan ayat target (${accuracyScore}%).`);
+        }
+      } else {
+        // Jika browser tidak mendukung ar-SA speech recognition, batasi skor maksimal agar tidak memberi nilai tinggi secara buta
+        accuracyScore = voiceRatio < 0.25 ? 20 : Math.min(72, Math.round((tajwidScore + fluencyScore) / 2));
+        notes.unshift("ℹ️ Pengenalan teks Arab otomatis tidak menangkap kata (periksa izin/bahasa browser). Nilai dibatasi maksimal 72 kecuali dikoreksi orang tua.");
+      }
+
+      const autoComposite = Math.round(accuracyScore * 0.5 + tajwidScore * 0.3 + fluencyScore * 0.2);
+      const mode = document.getElementById("evalModeSelect").value;
+      const parentVal = parseInt(document.getElementById("parentScoreSlider").value, 10) || 85;
+      const finalScore = mode === "auto" ? autoComposite : mode === "manual" ? parentVal : Math.round((autoComposite + parentVal) / 2);
+
+      setoranEvaluations[current.numberInSurah] = {
+        score: finalScore,
+        autoScore: autoComposite,
+        accuracy: accuracyScore,
+        tajwid: tajwidScore,
+        fluency: fluencyScore,
+        duration: durationSec,
+        transcript: transcript,
+        audioUrl: audioUrl,
+        feedback: notes.join("<br/>")
+      };
+
+      document.getElementById("recStatusLabel").textContent = "Rekaman selesai dianalisis!";
+      renderSetoranAyahCard();
+      renderSetoranAyahGrid();
+    }
+
+    function resetCurrentAyahRecording() {
+      delete setoranEvaluations[setoranActiveAyah];
+      document.getElementById("recTimer").textContent = "00:00";
+      renderSetoranAyahCard();
+      renderSetoranAyahGrid();
+    }
+
+    function onParentSliderChange() {
+      const val = parseInt(document.getElementById("parentScoreSlider").value, 10) || 85;
+      document.getElementById("parentScoreDisplay").textContent = val;
+      recalculateCurrentAyahScore();
+    }
+
+    function recalculateCurrentAyahScore() {
+      const mode = document.getElementById("evalModeSelect").value;
+      const parentVal = parseInt(document.getElementById("parentScoreSlider").value, 10) || 85;
+      const ev = setoranEvaluations[setoranActiveAyah];
+
+      if (ev) {
+        ev.score = mode === "auto" ? ev.autoScore : mode === "manual" ? parentVal : Math.round((ev.autoScore + parentVal) / 2);
+        document.getElementById("finalAyahScoreBig").textContent = ev.score;
+        renderSetoranAyahCard();
+        renderSetoranAyahGrid();
+      } else {
+        document.getElementById("finalAyahScoreBig").textContent = parentVal;
+      }
+    }
+
+    function lockCurrentAyahScore() {
+      const mode = document.getElementById("evalModeSelect").value;
+      const parentVal = parseInt(document.getElementById("parentScoreSlider").value, 10) || 85;
+      if (!setoranEvaluations[setoranActiveAyah]) {
+        setoranEvaluations[setoranActiveAyah] = {
+          score: parentVal,
+          autoScore: parentVal,
+          accuracy: parentVal,
+          tajwid: parentVal,
+          fluency: parentVal,
+          feedback: "Dinilai langsung oleh orang tua."
+        };
+      } else if (mode === "manual") {
+        setoranEvaluations[setoranActiveAyah].score = parentVal;
+      }
+      renderSetoranAyahCard();
+      renderSetoranAyahGrid();
+      showToast(`✅ Nilai Ayat ${setoranActiveAyah} disimpan (${setoranEvaluations[setoranActiveAyah].score}).`);
+    }
+
+    function renderSetoranAyahGrid() {
+      const ayahs = getActiveRangeAyahs();
+      const grid = document.getElementById("setoranAyahGrid");
+      let total = 0, count = 0;
+
+      grid.innerHTML = ayahs.map(a => {
+        const ev = setoranEvaluations[a.numberInSurah];
+        let cls = "";
+        if (ev) {
+          total += ev.score;
+          count++;
+          cls = ev.score >= 80 ? "scored-high" : ev.score >= 60 ? "scored-mid" : "scored-low";
+        }
+        return `
+          <div class="ayah-score-cell ${cls} ${a.numberInSurah === setoranActiveAyah ? "active" : ""}"
+               onclick="setoranActiveAyah=${a.numberInSurah}; renderSetoranAyahCard(); renderSetoranAyahGrid();">
+            <div>Ayat ${a.numberInSurah}</div>
+            <div style="font-size:0.84rem; margin-top:2px;">${ev ? ev.score : "-"}</div>
+          </div>
+        `;
+      }).join("");
+
+      const avg = count > 0 ? Math.round(total / count) : 0;
+      document.getElementById("sessionAvgPreview").textContent = `Rata-rata: ${avg}`;
+    }
+
+    function finishSetoranSession() {
+      const ayahs = getActiveRangeAyahs();
+      const scoredEntries = ayahs.map(a => ({
+        ayah: a.numberInSurah,
+        score: setoranEvaluations[a.numberInSurah] ? setoranEvaluations[a.numberInSurah].score : null
+      })).filter(x => x.score !== null);
+
+      if (!scoredEntries.length) {
+        showToast("⚠️ Nilai minimal 1 ayat terlebih dahulu sebelum menyelesaikan setoran.");
+        return;
+      }
+
+      const avgScore = Math.round(scoredEntries.reduce((s, x) => s + x.score, 0) / scoredEntries.length);
+      const starsEarned = avgScore >= 90 ? 3 : avgScore >= 75 ? 2 : 1;
+      const xpEarned = avgScore >= 80 ? 30 : 15;
+
+      // Tandai ayat dengan nilai >= 80 sebagai Sudah Hafal otomatis
+      scoredEntries.forEach(item => {
+        if (item.score >= 80) {
+          setAyahMemorizedState(currentSurahNum, item.ayah, true);
+        }
+      });
+
+      const info = SURAH_LIST.find(s => s.n === currentSurahNum) || SURAH_LIST[0];
+      appState.stars += starsEarned;
+      appState.xp += xpEarned;
+      appState.history.unshift({
+        id: Date.now(),
+        date: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }),
+        surahNum: currentSurahNum,
+        surahName: info.name,
+        range: `${currentRangeStart}–${currentRangeEnd}`,
+        avgScore: avgScore,
+        stars: starsEarned,
+        ayahScores: scoredEntries,
+        note: document.getElementById("sessionNoteInput").value.trim()
+      });
+
+      saveData();
+      populateSurahDropdown();
+      renderAyahList();
+
+      document.getElementById("celebrationSubtitle").textContent = `Setoran Surah ${info.name} (Ayat ${currentRangeStart}–${currentRangeEnd}) telah tercatat di rapor.`;
+      document.getElementById("celebrationAvgScore").textContent = avgScore;
+      document.getElementById("celebrationStarsRow").textContent = "⭐".repeat(starsEarned);
+      playSfx("correct");
+      triggerLightConfetti();
+      document.getElementById("celebrationModal").classList.add("open");
+    }
+
+    /* =========================================================================
+       12. PETA HAFALAN SURAH & AYAT + RAPOR NILAI
+       ========================================================================= */
+    function setAyahMemorizedState(surahNum, ayahNum, isMem) {
+      const key = String(surahNum);
+      if (!Array.isArray(appState.memorizedMap[key])) appState.memorizedMap[key] = [];
+      const set = new Set(appState.memorizedMap[key]);
+      if (isMem) set.add(ayahNum);
+      else set.delete(ayahNum);
+      appState.memorizedMap[key] = Array.from(set).sort((a, b) => a - b);
+    }
+
+    function toggleAyahMemorized(surahNum, ayahNum) {
+      const arr = appState.memorizedMap[String(surahNum)] || [];
+      const next = !arr.includes(ayahNum);
+      setAyahMemorizedState(surahNum, ayahNum, next);
+      saveData();
+      populateSurahDropdown();
+      renderAyahList();
+      showToast(next ? `✅ Ayat ${ayahNum} ditandai sudah hafal!` : `Tanda hafal Ayat ${ayahNum} dihapus.`);
+    }
+
+    function markCurrentRangeMemorized() {
+      for (let i = currentRangeStart; i <= currentRangeEnd; i++) {
+        setAyahMemorizedState(currentSurahNum, i, true);
+      }
+      saveData();
+      populateSurahDropdown();
+      renderAyahList();
+      showToast(`✅ Ayat ${currentRangeStart}–${currentRangeEnd} ditandai sudah hafal!`);
+    }
+
+    function openManualMemModal() {
+      document.getElementById("manualMemSurah").value = String(currentSurahNum);
+      syncManualMemRange();
+      document.getElementById("manualMemModal").classList.add("open");
+    }
+
+    function syncManualMemRange() {
+      const num = parseInt(document.getElementById("manualMemSurah").value, 10) || 1;
+      const info = SURAH_LIST.find(s => s.n === num) || SURAH_LIST[0];
+      document.getElementById("manualMemStart").value = 1;
+      document.getElementById("manualMemEnd").value = info.ayahs;
+    }
+
+    function saveManualMemorized(isMem) {
+      const num = parseInt(document.getElementById("manualMemSurah").value, 10) || 1;
+      const info = SURAH_LIST.find(s => s.n === num) || SURAH_LIST[0];
+      const s = Math.max(1, parseInt(document.getElementById("manualMemStart").value, 10) || 1);
+      const e = Math.min(info.ayahs, Math.max(s, parseInt(document.getElementById("manualMemEnd").value, 10) || s));
+
+      for (let i = s; i <= e; i++) {
+        setAyahMemorizedState(num, i, isMem);
+      }
+      saveData();
+      populateSurahDropdown();
+      renderAyahList();
+      renderNilaiAndMap();
+      closeModal("manualMemModal");
+      showToast(isMem ? `✅ ${info.name} Ayat ${s}–${e} dicatat sudah hafal!` : `Tanda hafalan diperbarui.`);
+    }
+
+    function renderNilaiAndMap() {
+      let surahTuntas = 0;
+      let totalAyahHafal = 0;
+      const totalQuranAyahs = 6236;
+      const mapListEl = document.getElementById("memorizedSurahList");
+      const activeSurahItems = [];
+
+      SURAH_LIST.forEach(s => {
+        const doneArr = appState.memorizedMap[String(s.n)] || [];
+        totalAyahHafal += doneArr.length;
+        if (doneArr.length >= s.ayahs) surahTuntas++;
+        if (doneArr.length > 0) {
+          activeSurahItems.push({ info: s, doneArr });
+        }
+      });
+
+      const pct = Math.min(100, Math.round((totalAyahHafal / totalQuranAyahs) * 1000) / 10);
+      document.getElementById("statSurahDone").textContent = `${surahTuntas} / 114`;
+      document.getElementById("statAyahDone").textContent = totalAyahHafal;
+      document.getElementById("statKhatamPct").textContent = `${pct}%`;
+      document.getElementById("khatamProgressBar").style.width = `${Math.max(pct, totalAyahHafal > 0 ? 3 : 0)}%`;
+
+      if (!activeSurahItems.length) {
+        mapListEl.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">Belum ada surah atau ayat yang ditandai hafal. Mulai setoran atau klik <strong>+ Tandai Hafalan</strong>.</p>`;
+      } else {
+        mapListEl.innerHTML = activeSurahItems.map(item => {
+          const isFull = item.doneArr.length >= item.info.ayahs;
+          return `
+            <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>${item.info.n}. ${item.info.name}</strong>
+                <span class="badge ${isFull ? "badge-success" : "badge-warn"}">
+                  ${isFull ? "✅ Tuntas 100%" : `${item.doneArr.length} / ${item.info.ayahs} Ayat`}
+                </span>
+              </div>
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">
+                Ayat hafal: ${item.doneArr.join(", ")}
+              </div>
+              <div class="ayah-dots-row" title="Progres Ayat 1–${item.info.ayahs}">
+                ${Array.from({ length: item.info.ayahs }, (_, idx) => {
+                  const n = idx + 1;
+                  const isDone = item.doneArr.includes(n);
+                  return `<span class="ayah-dot ${isDone ? "done" : ""}" title="Ayat ${n}"></span>`;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      renderBadgesCollection();
+      const histEl = document.getElementById("historyListContainer");
+      if (!appState.history.length) {
+        histEl.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center;">Belum ada riwayat setoran.</p>`;
+      } else {
+        histEl.innerHTML = appState.history.map(h => `
+          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <strong>${h.surahName} (Ayat ${h.range})</strong>
+                <div style="font-size:0.75rem; color:var(--text-muted);">${h.date} • ${"⭐".repeat(h.stars || 1)}</div>
+              </div>
+              <span class="badge ${h.avgScore >= 80 ? "badge-success" : "badge-warn"}" style="font-size:0.88rem;">
+                Nilai: ${h.avgScore}
+              </span>
+            </div>
+            ${Array.isArray(h.ayahScores) ? `
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:6px;">
+                Rincian: ${h.ayahScores.map(x => `Ayat ${x.ayah} (${x.score})`).join(" • ")}
+              </div>` : ""}
+            ${h.note ? `<div style="font-size:0.78rem; margin-top:4px; font-style:italic;">"${h.note}"</div>` : ""}
+          </div>
+        `).join("");
+      }
+    }
+
+    /* =========================================================================
+       13. EXPORT / IMPORT BACKUP JSON & RESET DATA
+       ========================================================================= */
+    function exportBackupJson() {
+      const nowStr = new Date().toLocaleString("id-ID");
+      appState.lastBackupAt = nowStr;
+      saveData();
+      document.getElementById("lastBackupLabel").textContent = nowStr;
+
+      const payload = {
+        app: "HafizCilik",
+        version: "4.0",
+        exportedAt: nowStr,
+        data: appState
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const childSlug = (appState.settings.childName || "Ananda").replace(/[^a-zA-Z0-9]/g, "_");
+      const dateSlug = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `Backup-HafizCilik-${childSlug}-${dateSlug}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("⬇️ File Backup JSON berhasil diunduh!");
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incoming = parsed.data ? parsed.data : parsed;
+          if (!incoming || typeof incoming !== "object") throw new Error("Format tidak sesuai");
+
+          appState = {
+            ...appState,
+            ...incoming,
+            settings: { ...appState.settings, ...(incoming.settings || {}) },
+            memorizedMap: incoming.memorizedMap || {},
+            history: Array.isArray(incoming.history) ? incoming.history : []
+          };
+          saveData();
+          applySettingsUI();
+          populateSurahDropdown();
+          renderNilaiAndMap();
+          showToast("✅ Data laporan & hafalan berhasil dipulihkan!");
+        } catch (err) {
+          showToast("❌ File backup tidak valid atau rusak.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function resetAllAppData() {
+      const confirmTxt = prompt("Ketik HAPUS untuk menghapus semua riwayat nilai & tanda hafalan di perangkat ini:");
+      if (confirmTxt === "HAPUS") {
+        appState.stars = 0;
+        appState.xp = 0;
+        appState.quizScore = 0;
+        appState.history = [];
+        appState.memorizedMap = {};
+        saveData();
+        populateSurahDropdown();
+        renderAyahList();
+        renderNilaiAndMap();
+        showToast("🗑️ Semua data hafalan & riwayat telah direset.");
+      }
+    }
+
+
+    /* =========================================================================
+       15. EFEK SUARA WEB AUDIO API, STREAK HARIAN, TANTANGAN & LENCANA
+       ========================================================================= */
+    const FLASH_CHALLENGES = [
+      { id: "c1", title: "Dengarkan contoh Qori' lalu hafalkan 1 ayat tanpa mengintip!", xp: 25 },
+      { id: "c2", title: "Ulangi bacaan ayat sulit 3x lalu tandai hafal di daftar!", xp: 25 },
+      { id: "c3", title: "Selesaikan minimal 1 soal latihan Sambung Ayat atau Susun Kata!", xp: 25 },
+      { id: "c4", title: "Rekam 1 ayat setoran dengan suara jelas & tartil!", xp: 30 }
+    ];
+    let currentChallengeIdx = 0;
+    let murojaahTickInterval = null;
+    let isParentControlsVisible = true;
+
+    function getSfxContext() {
+      if (appState.settings && appState.settings.sfxEnabled === "off") return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!window._sfxCtx) {
+        window._sfxCtx = new Ctx();
+      }
+      if (window._sfxCtx.state === "suspended") {
+        window._sfxCtx.resume().catch(() => {});
+      }
+      return window._sfxCtx;
+    }
+
+    function playToneNote(ctx, freq, startOffset, duration, type, peakGain) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + startOffset);
+      gain.gain.exponentialRampToValueAtTime(peakGain || 0.14, ctx.currentTime + startOffset + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + startOffset + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + startOffset);
+      osc.stop(ctx.currentTime + startOffset + duration + 0.02);
+    }
+
+    function playSfx(kind) {
+      const ctx = getSfxContext();
+      if (!ctx) return;
+
+      if (kind === "correct") {
+        // Marimba / chime naik cerah C5 -> E5 -> G5
+        playToneNote(ctx, 523.25, 0.00, 0.16, "triangle", 0.16);
+        playToneNote(ctx, 659.25, 0.10, 0.16, "triangle", 0.16);
+        playToneNote(ctx, 783.99, 0.20, 0.26, "triangle", 0.18);
+      } else if (kind === "wrong") {
+        // Boing tumpul rendah yang lembut & tidak mengagetkan
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(195, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(118, ctx.currentTime + 0.24);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.11, ctx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.26);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.28);
+      } else if (kind === "pop") {
+        // Pop kecil ceria saat ketuk maskot / ganti karakter
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(340, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(620, ctx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.13, ctx.currentTime + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.1);
+      } else if (kind === "recStart") {
+        // Tick lembut saat mulai merekam
+        playToneNote(ctx, 880, 0.00, 0.055, "sine", 0.12);
+      } else if (kind === "recStop") {
+        // Ding halus saat rekaman selesai
+        playToneNote(ctx, 587.33, 0.00, 0.14, "sine", 0.12);
+        playToneNote(ctx, 880.00, 0.08, 0.20, "sine", 0.12);
+      }
+    }
+
+    function getTodayDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getYesterdayDateKey() {
+      const d = new Date(Date.now() - 86400000);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function ensureDailyStreakState() {
+      if (!appState.dailyGoal) {
+        appState.dailyGoal = {
+          targetMinutes: 10,
+          streakDays: 0,
+          lastActiveDate: null,
+          secondsByDate: {}
+        };
+      }
+      const dg = appState.dailyGoal;
+      const today = getTodayDateKey();
+      if (typeof dg.secondsByDate[today] !== "number") {
+        dg.secondsByDate[today] = 0;
+      }
+      if (dg.lastActiveDate !== today) {
+        if (dg.lastActiveDate === getYesterdayDateKey()) {
+          // Pertahankan streak yang sudah berjalan
+        } else if (dg.lastActiveDate && dg.lastActiveDate < getYesterdayDateKey()) {
+          dg.streakDays = 0;
+        }
+      }
+    }
+
+    function recordMurojaahActivitySeconds(sec) {
+      ensureDailyStreakState();
+      const dg = appState.dailyGoal;
+      const today = getTodayDateKey();
+      const prevSec = dg.secondsByDate[today] || 0;
+      dg.secondsByDate[today] = prevSec + sec;
+      if (dg.lastActiveDate !== today) {
+        dg.streakDays = (dg.lastActiveDate === getYesterdayDateKey()) ? (dg.streakDays || 0) + 1 : 1;
+        dg.lastActiveDate = today;
+      }
+      saveData();
+      renderDailyGoalWidget();
+    }
+
+    function startMurojaahTimerTracker() {
+      if (murojaahTickInterval) clearInterval(murojaahTickInterval);
+      murojaahTickInterval = setInterval(() => {
+        if (!document.hidden && document.getElementById("tab-murojaah").classList.contains("active")) {
+          recordMurojaahActivitySeconds(5);
+        }
+      }, 5000);
+    }
+
+    function changeDailyTargetMinutes() {
+      ensureDailyStreakState();
+      appState.dailyGoal.targetMinutes = parseInt(document.getElementById("dailyTargetMinutesSelect").value, 10) || 10;
+      saveData();
+      renderDailyGoalWidget();
+      playSfx("pop");
+    }
+
+    function renderDailyGoalWidget() {
+      ensureDailyStreakState();
+      const dg = appState.dailyGoal;
+      const today = getTodayDateKey();
+      const secToday = dg.secondsByDate[today] || 0;
+      const minsDone = Math.floor(secToday / 60);
+      const targetMins = dg.targetMinutes || 10;
+      const pct = Math.min(100, Math.round((minsDone / targetMins) * 100));
+
+      const sel = document.getElementById("dailyTargetMinutesSelect");
+      if (sel) sel.value = String(targetMins);
+      document.getElementById("streakBadge").textContent = `🔥 ${dg.streakDays || 0} Hari`;
+      document.getElementById("dailyMinutesProgressText").textContent = `${minsDone} / ${targetMins} menit hari ini`;
+      document.getElementById("dailyGoalStatusText").textContent = minsDone >= targetMins ? "🎉 Target harian tercapai!" : "Ayo lanjutkan murojaah!";
+      document.getElementById("dailyMinutesProgressBar").style.width = `${pct}%`;
+    }
+
+    function toggleReadingFocusMode() {
+      document.body.classList.toggle("focus-reading-mode");
+      const active = document.body.classList.contains("focus-reading-mode");
+      document.getElementById("focusModeToggleBtn").textContent = active ? "📖 Mode Lengkap" : "🧘 Mode Fokus";
+      playSfx("pop");
+      showToast(active ? "🧘 Mode Fokus bacaan aktif" : "📖 Kontrol lengkap ditampilkan kembali");
+    }
+
+    function cycleFlashChallenge() {
+      currentChallengeIdx = (currentChallengeIdx + 1) % FLASH_CHALLENGES.length;
+      const item = FLASH_CHALLENGES[currentChallengeIdx];
+      document.getElementById("flashChallengeText").textContent = item.title;
+      playSfx("pop");
+    }
+
+    function claimFlashChallengeReward() {
+      ensureDailyStreakState();
+      const today = getTodayDateKey();
+      if (!appState.completedChallengesByDate) appState.completedChallengesByDate = {};
+      if (!Array.isArray(appState.completedChallengesByDate[today])) appState.completedChallengesByDate[today] = [];
+
+      const item = FLASH_CHALLENGES[currentChallengeIdx];
+      if (appState.completedChallengesByDate[today].includes(item.id)) {
+        showToast("✅ Tantangan ini sudah diklaim hari ini. Coba tantangan lain ya!");
+        return;
+      }
+      appState.completedChallengesByDate[today].push(item.id);
+      appState.xp += item.xp;
+      appState.stars += 1;
+      recordMurojaahActivitySeconds(60);
+      saveData();
+      playSfx("correct");
+      showToast(`🌟 Tantangan tuntas! +${item.xp} XP & +1 Bintang`);
+      cycleFlashChallenge();
+    }
+
+    function toggleParentEvalControls() {
+      isParentControlsVisible = !isParentControlsVisible;
+      const box = document.getElementById("parentEvalControlsBox");
+      if (box) box.style.display = isParentControlsVisible ? "block" : "none";
+      playSfx("pop");
+    }
+
+    function triggerLightConfetti() {
+      const canvas = document.getElementById("confettiOverlayCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.style.display = "block";
+
+      const colors = ["#10b981", "#f59e0b", "#3b82f6", "#ec4899", "#8b5cf6"];
+      const pieces = Array.from({ length: 48 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        r: 4 + Math.random() * 5,
+        vy: 2.2 + Math.random() * 3.2,
+        vx: (Math.random() - 0.5) * 2.4,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frame = 0;
+      function step() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.7);
+          ctx.restore();
+        });
+        if (frame < 75) {
+          requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.style.display = "none";
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function renderBadgesCollection() {
+      const grid = document.getElementById("badgesCollectionGrid");
+      const badgeCounter = document.getElementById("badgesCountBadge");
+      if (!grid || !badgeCounter) return;
+
+      ensureDailyStreakState();
+      let surahTuntas = 0;
+      let totalAyahHafal = 0;
+      SURAH_LIST.forEach(s => {
+        const doneArr = appState.memorizedMap[String(s.n)] || [];
+        totalAyahHafal += doneArr.length;
+        if (doneArr.length >= s.ayahs) surahTuntas++;
+      });
+
+      const hasHighSetoran = appState.history.some(h => (h.avgScore || 0) >= 90);
+      const streakDays = appState.dailyGoal ? (appState.dailyGoal.streakDays || 0) : 0;
+
+      const badges = [
+        { icon: "🌱", name: "Langkah Pertama", desc: "Menghafal minimal 1 ayat", unlocked: totalAyahHafal >= 1 },
+        { icon: "⭐", name: "Bintang Cilik", desc: "Mengumpulkan 10+ bintang", unlocked: (appState.stars || 0) >= 10 },
+        { icon: "📖", name: "Penuntas Surah", desc: "Menuntaskan 1 surah penuh", unlocked: surahTuntas >= 1 },
+        { icon: "🎙️", name: "Juara Tartil", desc: "Nilai setoran rata-rata ≥ 90", unlocked: hasHighSetoran },
+        { icon: "🔥", name: "Rajin Murojaah 7 Hari", desc: "Streak murojaah 7 hari", unlocked: streakDays >= 7 },
+        { icon: "👑", name: "Pejuang Juz 30", desc: "10+ surah tuntas / 100+ ayat hafal", unlocked: surahTuntas >= 10 || totalAyahHafal >= 100 }
+      ];
+
+      const unlockedCount = badges.filter(b => b.unlocked).length;
+      badgeCounter.textContent = `${unlockedCount}/${badges.length} Terbuka`;
+
+      grid.innerHTML = badges.map(b => `
+        <div class="achievement-card ${b.unlocked ? "unlocked" : "locked"}">
+          <div style="font-size:1.5rem;">${b.icon}</div>
+          <div style="font-size:0.82rem; font-weight:800; margin-top:4px;">${b.name}</div>
+          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">${b.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
+       14. BOOTSTRAP APLIKASI
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      loadSavedData();
+      applySettingsUI();
+      ensureDailyStreakState();
+      renderDailyGoalWidget();
+      startMurojaahTimerTracker();
+      initJuzAndSurahDropdowns();
+            checkLicenseGate();
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
