@@ -1021,6 +1021,236 @@
       border-color: var(--primary);
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
     }
+
+    /* ==================== ANDROID RESPONSIVE & COMPACT LAYOUT (<= 520px) ==================== */
+    @media (max-width: 520px) {
+      body {
+        font-size: calc(var(--base-font) - 1px);
+        line-height: 1.52;
+        padding-bottom: 92px;
+      }
+      .container {
+        padding: 10px 12px 18px;
+      }
+      .topbar {
+        padding: 9px 12px;
+      }
+      .app-title {
+        font-size: 1.1rem;
+      }
+      .app-sub {
+        font-size: 0.7rem;
+      }
+      .stat-pill {
+        padding: 4px 8px;
+        font-size: 0.72rem;
+        gap: 4px;
+      }
+      .card {
+        border-radius: 18px;
+        padding: 13px;
+        margin-bottom: 11px;
+      }
+      .card-header {
+        margin-bottom: 10px;
+        gap: 6px;
+      }
+      .card-title {
+        font-size: 0.96rem;
+        gap: 6px;
+      }
+      .badge {
+        font-size: 0.68rem;
+        padding: 2px 7px;
+      }
+      label {
+        font-size: 0.74rem;
+        margin-bottom: 4px;
+      }
+      input, select, textarea {
+        padding: 8px 10px;
+        font-size: 0.84rem;
+        border-radius: 11px;
+      }
+      .btn {
+        padding: 9px 12px;
+        font-size: 0.82rem;
+        border-radius: 12px;
+        gap: 5px;
+      }
+      .btn-sm {
+        padding: 6px 9px;
+        font-size: 0.73rem;
+        border-radius: 10px;
+      }
+      .grid-2 {
+        gap: 8px;
+      }
+      .grid-3 {
+        gap: 6px;
+      }
+
+      /* Beranda Jadwal Shalat */
+      .prayer-sky-hero {
+        border-radius: 20px;
+        padding: 13px 14px;
+        margin-bottom: 11px;
+      }
+      .prayer-live-clock {
+        font-size: 1.55rem;
+      }
+      .prayer-hero-sub {
+        font-size: 0.72rem;
+      }
+      .prayer-countdown-pill {
+        padding: 8px 11px;
+        border-radius: 13px;
+      }
+      .prayer-list-item {
+        padding: 9px 11px;
+        border-radius: 13px;
+        margin-bottom: 6px;
+        gap: 6px;
+      }
+      .prayer-time-badge {
+        font-size: 0.9rem;
+        min-width: 48px;
+      }
+      .prayer-check-btn {
+        padding: 5px 8px;
+        font-size: 0.71rem;
+        border-radius: 10px;
+      }
+
+      /* Murojaah Compact Android */
+      .daily-goal-strip {
+        padding: 10px 12px;
+        border-radius: 16px;
+        margin-bottom: 9px;
+      }
+      .challenge-banner {
+        padding: 10px 12px;
+        border-radius: 15px;
+        margin-bottom: 9px;
+        gap: 7px;
+      }
+      .hero-mascot-card {
+        padding: 11px 12px;
+        border-radius: 18px;
+        gap: 10px;
+        margin-bottom: 11px;
+      }
+      .mascot-avatar-box {
+        width: 66px;
+        height: 66px;
+        border-radius: 18px;
+      }
+      .mascot-avatar-box svg {
+        width: 52px;
+        height: 52px;
+      }
+      .speech-bubble {
+        padding: 7px 10px;
+        font-size: 0.77rem;
+        line-height: 1.42;
+        border-radius: 12px;
+        margin-top: 5px;
+      }
+      .ayah-box {
+        padding: 11px 12px;
+        border-radius: 15px;
+        margin-bottom: 9px;
+      }
+      .ayah-num-badge {
+        font-size: 0.72rem;
+        padding: 3px 8px;
+      }
+      .translation-text {
+        font-size: 0.8rem;
+        line-height: 1.48;
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .tajwid-chip {
+        font-size: 0.67rem;
+        padding: 3px 7px;
+      }
+
+      /* Mushaf Compact Android */
+      .mushaf-bookmark-banner {
+        padding: 10px 12px;
+        border-radius: 15px;
+        margin-bottom: 10px;
+      }
+      .mushaf-page-flow {
+        padding: 12px;
+        border-radius: 16px;
+        line-height: 2.15;
+      }
+      .mushaf-ayah-marker {
+        min-width: 20px;
+        height: 20px;
+        font-size: 0.66rem;
+        margin: 0 3px;
+      }
+
+      /* Latihan Compact Android */
+      .word-bank, .word-answer {
+        padding: 9px;
+        gap: 6px;
+        min-height: 46px;
+        border-radius: 13px;
+      }
+      .word-tile {
+        font-size: 1.18rem;
+        padding: 3px 9px;
+        border-radius: 10px;
+      }
+
+      /* Setoran & Nilai Compact Android */
+      .studio-box {
+        padding: 13px 10px;
+        border-radius: 16px;
+        margin: 10px 0;
+      }
+      .mic-btn {
+        width: 62px;
+        height: 62px;
+        font-size: 1.55rem;
+      }
+      .ayah-score-grid {
+        grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+        gap: 6px;
+      }
+      .badge-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .achievement-card {
+        padding: 9px 7px;
+        border-radius: 13px;
+      }
+
+      /* Setting Groups */
+      .setting-group-card {
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 10px 11px;
+        margin-bottom: 10px;
+      }
+      .setting-group-title {
+        font-size: 0.76rem;
+        font-weight: 800;
+        color: var(--primary-dark);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      [data-theme="dark"] .setting-group-title {
+        color: var(--primary);
+      }
+    }
   </style>
   <meta name="theme-color" content="#10b981" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1127,18 +1357,18 @@
     <!-- ==================== TAB 1: MUROJAAH ==================== -->
     <section id="tab-murojaah" class="tab-section">
       <div class="daily-goal-strip">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div>
-            <strong style="font-size:0.9rem;">🎯 Target Harian Murojaah</strong>
-            <span class="badge badge-warn" style="margin-left:6px;" id="streakBadge">🔥 0 Hari</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;">🎯 Target Harian</strong>
+            <span class="badge badge-warn" id="streakBadge">🔥 0 Hari</span>
           </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <select id="dailyTargetMinutesSelect" style="width:auto; padding:4px 8px; font-size:0.78rem; border-radius:10px;" onchange="changeDailyTargetMinutes()">
+          <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+            <select id="dailyTargetMinutesSelect" style="width:auto; padding:4px 7px; font-size:0.74rem; border-radius:9px;" onchange="changeDailyTargetMinutes()">
               <option value="5">Target 5 Menit</option>
               <option value="10" selected>Target 10 Menit</option>
               <option value="15">Target 15 Menit</option>
             </select>
-            <button class="btn btn-soft btn-sm" id="focusModeToggleBtn" onclick="toggleReadingFocusMode()">🧘 Mode Fokus</button>
+            <button class="btn btn-soft btn-sm" id="focusModeToggleBtn" onclick="toggleReadingFocusMode()">🧘 Fokus</button>
           </div>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-top:6px;">
@@ -1571,53 +1801,63 @@
         <div class="card-header">
           <div class="card-title">⚙️ Profil Anak & Tampilan</div>
         </div>
-        <div style="margin-bottom:10px;">
-          <label for="childNameInput">Nama Panggilan Anak</label>
-          <input type="text" id="childNameInput" placeholder="Contoh: Aisyah / Rayyan" onchange="saveSettingsFromForm()" />
-        </div>
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div>
-            <label for="themeSelect">Tema Layar</label>
-            <select id="themeSelect" onchange="saveSettingsFromForm()">
-              <option value="light">☀️ Mode Terang</option>
-              <option value="dark">🌙 Mode Gelap</option>
-            </select>
+
+        <div class="setting-group-card">
+          <div class="setting-group-title">👤 Profil & Tema Layar</div>
+          <div style="margin-bottom:10px;">
+            <label for="childNameInput">Nama Panggilan Anak</label>
+            <input type="text" id="childNameInput" placeholder="Contoh: Aisyah / Rayyan" onchange="saveSettingsFromForm()" />
           </div>
-          <div>
-            <label for="accentSelect">Warna Aksen</label>
-            <select id="accentSelect" onchange="saveSettingsFromForm()">
-              <option value="emerald">🌿 Hijau Zamrud</option>
-              <option value="sky">🌊 Biru Langit</option>
-              <option value="amber">🌟 Kuning Madu</option>
-              <option value="violet">🍇 Ungu Ceria</option>
-            </select>
-          </div>
-        </div>
-        <div style="margin-bottom:10px;">
-          <label for="arabicSizeSlider">Ukuran Huruf Arab Al-Qur'an: <strong id="arabicSizeLabel">30px</strong></label>
-          <input type="range" id="arabicSizeSlider" min="22" max="44" value="30" oninput="saveSettingsFromForm()" />
-          <div class="arabic-text" style="background:var(--bg-input); padding:8px 12px; border-radius:12px; margin-top:6px; border:1px solid var(--border);">
-            الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+          <div class="grid-2">
+            <div>
+              <label for="themeSelect">Tema Layar</label>
+              <select id="themeSelect" onchange="saveSettingsFromForm()">
+                <option value="light">☀️ Mode Terang</option>
+                <option value="dark">🌙 Mode Gelap</option>
+              </select>
+            </div>
+            <div>
+              <label for="accentSelect">Warna Aksen</label>
+              <select id="accentSelect" onchange="saveSettingsFromForm()">
+                <option value="emerald">🌿 Hijau Zamrud</option>
+                <option value="sky">🌊 Biru Langit</option>
+                <option value="amber">🌟 Kuning Madu</option>
+                <option value="violet">🍇 Ungu Ceria</option>
+              </select>
+            </div>
           </div>
         </div>
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div>
-            <label for="baseFontSelect">Ukuran Teks Aplikasi</label>
-            <select id="baseFontSelect" onchange="saveSettingsFromForm()">
-              <option value="14px">Kecil (14px)</option>
-              <option value="15px" selected>Normal (15px)</option>
-              <option value="17px">Besar (17px)</option>
-            </select>
+
+        <div class="setting-group-card">
+          <div class="setting-group-title">📖 Ukuran Huruf & Tampilan Bacaan</div>
+          <div style="margin-bottom:10px;">
+            <label for="arabicSizeSlider">Ukuran Huruf Arab Al-Qur'an: <strong id="arabicSizeLabel">30px</strong></label>
+            <input type="range" id="arabicSizeSlider" min="22" max="44" value="30" oninput="saveSettingsFromForm()" />
+            <div class="arabic-text" style="background:var(--bg-card); padding:8px 12px; border-radius:12px; margin-top:6px; border:1px solid var(--border);">
+              الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+            </div>
           </div>
-          <div>
-            <label for="showTranslationSelect">Tampilkan Terjemahan</label>
-            <select id="showTranslationSelect" onchange="saveSettingsFromForm()">
-              <option value="yes" selected>Ya, Tampilkan</option>
-              <option value="no">Sembunyikan</option>
-            </select>
+          <div class="grid-2">
+            <div>
+              <label for="baseFontSelect">Ukuran Teks Aplikasi</label>
+              <select id="baseFontSelect" onchange="saveSettingsFromForm()">
+                <option value="14px">Kecil (14px)</option>
+                <option value="15px" selected>Normal (15px)</option>
+                <option value="17px">Besar (17px)</option>
+              </select>
+            </div>
+            <div>
+              <label for="showTranslationSelect">Tampilkan Terjemahan</label>
+              <select id="showTranslationSelect" onchange="saveSettingsFromForm()">
+                <option value="yes" selected>Ya, Tampilkan</option>
+                <option value="no">Sembunyikan</option>
+              </select>
+            </div>
           </div>
         </div>
-        <div style="margin-top:8px;">
+
+        <div class="setting-group-card" style="margin-bottom:0;">
+          <div class="setting-group-title">🔊 Efek Suara Interaktif</div>
           <label for="sfxEnabledSelect">Efek Suara Lucu & Interaktif (Web Audio API)</label>
           <select id="sfxEnabledSelect" onchange="saveSettingsFromForm()">
             <option value="on" selected>🔊 Aktif (Suara Ceria & Lembut)</option>
