@@ -1251,6 +1251,156 @@
         color: var(--primary);
       }
     }
+
+    /* === SETTING HUB & DRILL-DOWN SUB-PAGES === */
+    .setting-hub-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .setting-hub-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      color: inherit;
+      font-family: inherit;
+    }
+    .setting-hub-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.10);
+    }
+    .setting-hub-card:active {
+      transform: scale(0.99);
+    }
+    .setting-hub-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .setting-hub-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .setting-hub-icon {
+      color: var(--primary);
+    }
+    .setting-hub-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .setting-hub-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      margin-bottom: 3px;
+      line-height: 1.25;
+    }
+    .setting-hub-desc {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .setting-hub-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .setting-hub-chevron {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    /* Sticky Sub-Page Header */
+    .setting-subpage {
+      display: none;
+      animation: fadeSlideIn 0.2s ease;
+    }
+    .setting-subpage.active {
+      display: block;
+    }
+    .setting-sub-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .setting-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .setting-back-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .setting-sub-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-align: center;
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .setting-save-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .setting-save-pill {
+      color: var(--primary);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
   <meta name="theme-color" content="#10b981" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1452,38 +1602,10 @@
           <button type="button" class="btn btn-primary btn-sm" onclick="markCurrentRangeMemorized()">✓ Tandai Rentang Ini Hafal</button>
         </div>
 
-        <div style="background:var(--bg-soft); border-radius:16px; padding:12px; border:1px solid var(--border);">
-          <div class="grid-2" style="margin-bottom:8px;">
-            <div>
-              <label for="reciterSelect">Suara Qori' Anak / Muallim</label>
-              <select id="reciterSelect" onchange="saveSettingsFromQuick()">
-                <option value="ar.minshawimujawwad">Al-Minshawi & Murid Anak</option>
-                <option value="minshawi_child">Qori' Anak — Minshawi Child Repeat</option>
-                <option value="ar.husarymujawwad">Al-Husary Muallim (Tartil)</option>
-                <option value="ar.alafasy">Mishary Rashid Alafasy</option>
-              </select>
-            </div>
-            <div>
-              <label for="repeatSelect">Pengulangan & Kecepatan</label>
-              <div style="display:flex; gap:6px;">
-                <select id="repeatSelect" style="flex:1;">
-                  <option value="1">1x</option>
-                  <option value="3">3x</option>
-                  <option value="5">5x</option>
-                </select>
-                <select id="speedSelect" style="flex:1;" onchange="updateAudioSpeed()">
-                  <option value="0.85">0.85x</option>
-                  <option value="1" selected>1.0x</option>
-                  <option value="1.15">1.15x</option>
-                </select>
-              </div>
-            </div>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary" style="flex:1;" id="playRangeBtn" onclick="playRangeAudio()">▶️ Putar Rentang Ayat</button>
-            <button class="btn btn-soft" onclick="stopRangeAudio()">⏹️ Stop</button>
-            <button class="btn btn-soft" id="toggleBlurBtn" onclick="toggleBlurMode()">🙈 Mode Uji Hafalan</button>
-          </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+          <button class="btn btn-primary" style="flex:1;" id="playRangeBtn" onclick="playRangeAudio()">▶️ Putar Rentang Ayat</button>
+          <button class="btn btn-soft" onclick="stopRangeAudio()">⏹️ Stop</button>
+          <button class="btn btn-soft" id="toggleBlurBtn" onclick="toggleBlurMode()">🙈 Mode Uji Hafalan</button>
         </div>
       </div>
 
@@ -1518,22 +1640,6 @@
           <span class="badge badge-success" id="mushafHeaderMeta">Juz 1 • Hal. 1</span>
         </div>
 
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div>
-            <label for="mushafViewMode">Mode Tampilan</label>
-            <select id="mushafViewMode" onchange="onMushafViewModeChange()">
-              <option value="surah" selected>Per Surah (Ayat demi Ayat)</option>
-              <option value="page">Per Halaman Mushaf (1–604)</option>
-            </select>
-          </div>
-          <div>
-            <label for="mushafJuzSelect">Lompat Juz (1–30)</label>
-            <select id="mushafJuzSelect" onchange="onMushafJuzChange()">
-              <option value="">Pilih Juz...</option>
-            </select>
-          </div>
-        </div>
-
         <div id="mushafSurahNavRow" style="margin-bottom:10px;">
           <label for="mushafSurahSelect">Pilih Surah (114 Surah)</label>
           <select id="mushafSurahSelect" onchange="onMushafSurahChange()"></select>
@@ -1548,53 +1654,21 @@
           </div>
         </div>
 
-        <div class="grid-2" style="margin-bottom:12px;">
-          <div>
-            <label for="mushafTransSelect">Terjemahan Indonesia</label>
-            <select id="mushafTransSelect" onchange="renderMushafContent()">
-              <option value="yes" selected>Tampilkan</option>
-              <option value="no">Sembunyikan</option>
-            </select>
-          </div>
-          <div>
-            <label for="intlSpeedSelect">Kecepatan Tilawah</label>
-            <select id="intlSpeedSelect" onchange="updateIntlAudioSpeed()">
-              <option value="0.85">0.85x (Pelan)</option>
-              <option value="1" selected>1.0x (Normal)</option>
-              <option value="1.15">1.15x (Cepat)</option>
-            </select>
-          </div>
+        <div style="margin-bottom:12px;">
+          <label for="mushafJuzSelect">Lompat Cepat Juz (1–30)</label>
+          <select id="mushafJuzSelect" onchange="onMushafJuzChange()">
+            <option value="">Pilih Juz...</option>
+          </select>
         </div>
 
-        <div style="background:var(--bg-soft); border-radius:16px; padding:12px; border:1px solid var(--border);">
-          <div class="grid-2" style="margin-bottom:8px;">
-            <div>
-              <label for="intlReciterSelect">Pemutar MP3 Qori' Internasional</label>
-              <select id="intlReciterSelect" onchange="onIntlReciterChange()">
-                <option value="ar.alafasy" selected>Mishary Rashid Alafasy</option>
-                <option value="ar.abdurrahmaansudais">Abdurrahman As-Sudais</option>
-                <option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
-                <option value="ar.saoodshuraym">Sa'ud Ash-Shuraym</option>
-                <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
-                <option value="ar.minshawi">Muhammad Siddiq Al-Minshawi</option>
-              </select>
-            </div>
-            <div>
-              <label for="intlRepeatSelect">Pengulangan Ayat</label>
-              <select id="intlRepeatSelect">
-                <option value="1" selected>1x per ayat</option>
-                <option value="3">3x per ayat</option>
-                <option value="loop">Ulang terus (Loop)</option>
-              </select>
-            </div>
-          </div>
+        <div style="background:var(--bg-soft); border-radius:16px; padding:10px 12px; border:1px solid var(--border);">
           <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
             <button class="btn btn-soft btn-sm" onclick="playPrevIntlAyah()">⏮️</button>
             <button class="btn btn-primary btn-sm" style="flex:1;" id="intlPlayToggleBtn" onclick="toggleIntlContinuousPlay()">▶️ Putar Berkelanjutan</button>
             <button class="btn btn-soft btn-sm" onclick="playNextIntlAyah()">⏭️</button>
             <button class="btn btn-soft btn-sm" onclick="stopIntlAudio()">⏹️</button>
           </div>
-          <div id="intlNowPlayingLabel" style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-top:8px;">
+          <div id="intlNowPlayingLabel" style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-top:7px;">
             Siap memutar audio Qori' Internasional
           </div>
         </div>
@@ -1676,22 +1750,10 @@
           </div>
         </div>
 
-        <div style="background:var(--bg-soft); border-radius:16px; padding:14px; border:1px solid var(--border);">
+        <div style="background:var(--bg-soft); border-radius:16px; padding:13px; border:1px solid var(--border);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <strong style="font-size:0.9rem;">📊 Hasil Penilaian Ayat Ini</strong>
-              <span class="badge badge-warn" id="setoranAyahStatusBadge">Belum Dinilai</span>
-            </div>
-            <button class="btn btn-soft btn-sm" onclick="toggleParentEvalControls()">👨‍👩‍👧 Panel Orang Tua</button>
-          </div>
-
-          <div style="margin-bottom:10px;">
-            <label for="evalModeSelect">Mode Penilaian</label>
-            <select id="evalModeSelect" onchange="recalculateCurrentAyahScore()">
-              <option value="auto">Otomatis (Lafal + Tajwid + Kelancaran)</option>
-              <option value="hybrid" selected>Gabungan (Otomatis + Orang Tua)</option>
-              <option value="manual">Manual Orang Tua</option>
-            </select>
+            <strong style="font-size:0.9rem;">📊 Hasil Penilaian Ayat Ini</strong>
+            <span class="badge badge-warn" id="setoranAyahStatusBadge">Belum Dinilai</span>
           </div>
 
           <div class="grid-3" style="margin-bottom:10px; text-align:center;">
@@ -1797,104 +1859,352 @@
 
     <!-- ==================== TAB 6: SETTING ==================== -->
     <section id="tab-setting" class="tab-section">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">⚙️ Profil Anak & Tampilan</div>
+      <!-- ==================== HUB UTAMA TAB SETTING ==================== -->
+      <div id="settingHubMain">
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-header" style="margin-bottom:4px;">
+            <div class="card-title">⚙️ Pusat Pengaturan</div>
+            <span class="badge badge-success" id="settingHubChildBadge">Sahabat Qur'an</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin:0;">
+            Pilih kategori pengaturan di bawah ini. Semua perubahan otomatis tersimpan ke perangkat.
+          </p>
         </div>
 
-        <div class="setting-group-card">
-          <div class="setting-group-title">👤 Profil & Tema Layar</div>
-          <div style="margin-bottom:10px;">
-            <label for="childNameInput">Nama Panggilan Anak</label>
-            <input type="text" id="childNameInput" placeholder="Contoh: Aisyah / Rayyan" onchange="saveSettingsFromForm()" />
-          </div>
-          <div class="grid-2">
-            <div>
-              <label for="themeSelect">Tema Layar</label>
-              <select id="themeSelect" onchange="saveSettingsFromForm()">
-                <option value="light">☀️ Mode Terang</option>
-                <option value="dark">🌙 Mode Gelap</option>
-              </select>
+        <div class="setting-hub-grid">
+          <!-- 1. Pengaturan Murojaah -->
+          <button type="button" class="setting-hub-card" onclick="openSettingSubpage('murojaah')">
+            <div class="setting-hub-left">
+              <div class="setting-hub-icon">🎧</div>
+              <div class="setting-hub-info">
+                <div class="setting-hub-title">1. Pengaturan Murojaah</div>
+                <div class="setting-hub-desc">Suara qori' anak/muallim, pengulangan ayat, kecepatan bacaan, dan tampilan mushaf.</div>
+              </div>
             </div>
-            <div>
-              <label for="accentSelect">Warna Aksen</label>
-              <select id="accentSelect" onchange="saveSettingsFromForm()">
-                <option value="emerald">🌿 Hijau Zamrud</option>
-                <option value="sky">🌊 Biru Langit</option>
-                <option value="amber">🌟 Kuning Madu</option>
-                <option value="violet">🍇 Ungu Ceria</option>
-              </select>
+            <div class="setting-hub-right">
+              <span class="badge badge-success" id="hubBadgeMurojaah">1.0x • 1x</span>
+              <span class="setting-hub-chevron">➔</span>
             </div>
-          </div>
-        </div>
+          </button>
 
-        <div class="setting-group-card">
-          <div class="setting-group-title">📖 Ukuran Huruf & Tampilan Bacaan</div>
-          <div style="margin-bottom:10px;">
-            <label for="arabicSizeSlider">Ukuran Huruf Arab Al-Qur'an: <strong id="arabicSizeLabel">30px</strong></label>
-            <input type="range" id="arabicSizeSlider" min="22" max="44" value="30" oninput="saveSettingsFromForm()" />
-            <div class="arabic-text" style="background:var(--bg-card); padding:8px 12px; border-radius:12px; margin-top:6px; border:1px solid var(--border);">
-              الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+          <!-- 2. Pengaturan Penilaian Orang Tua -->
+          <button type="button" class="setting-hub-card" onclick="openSettingSubpage('penilaian')">
+            <div class="setting-hub-left">
+              <div class="setting-hub-icon">👨‍👩‍👧</div>
+              <div class="setting-hub-info">
+                <div class="setting-hub-title">2. Pengaturan Penilaian Orang Tua</div>
+                <div class="setting-hub-desc">Mode evaluasi setoran (otomatis, gabungan, manual) dan panel koreksi orang tua.</div>
+              </div>
             </div>
-          </div>
-          <div class="grid-2">
-            <div>
-              <label for="baseFontSelect">Ukuran Teks Aplikasi</label>
-              <select id="baseFontSelect" onchange="saveSettingsFromForm()">
-                <option value="14px">Kecil (14px)</option>
-                <option value="15px" selected>Normal (15px)</option>
-                <option value="17px">Besar (17px)</option>
-              </select>
+            <div class="setting-hub-right">
+              <span class="badge badge-warn" id="hubBadgePenilaian">Gabungan</span>
+              <span class="setting-hub-chevron">➔</span>
             </div>
-            <div>
-              <label for="showTranslationSelect">Tampilkan Terjemahan</label>
-              <select id="showTranslationSelect" onchange="saveSettingsFromForm()">
-                <option value="yes" selected>Ya, Tampilkan</option>
-                <option value="no">Sembunyikan</option>
-              </select>
-            </div>
-          </div>
-        </div>
+          </button>
 
-        <div class="setting-group-card" style="margin-bottom:0;">
-          <div class="setting-group-title">🔊 Efek Suara Interaktif</div>
-          <label for="sfxEnabledSelect">Efek Suara Lucu & Interaktif (Web Audio API)</label>
-          <select id="sfxEnabledSelect" onchange="saveSettingsFromForm()">
-            <option value="on" selected>🔊 Aktif (Suara Ceria & Lembut)</option>
-            <option value="off">🔇 Mode Hening (Matikan Efek Suara)</option>
-          </select>
+          <!-- 3. Tampilan, Tema & Suara (SFX) -->
+          <button type="button" class="setting-hub-card" onclick="openSettingSubpage('tampilan')">
+            <div class="setting-hub-left">
+              <div class="setting-hub-icon">🎨</div>
+              <div class="setting-hub-info">
+                <div class="setting-hub-title">3. Tampilan, Tema &amp; Suara (SFX)</div>
+                <div class="setting-hub-desc">Mode terang/gelap, warna aksen, ukuran huruf Arab &amp; aplikasi, terjemahan, serta efek suara.</div>
+              </div>
+            </div>
+            <div class="setting-hub-right">
+              <span class="badge badge-success" id="hubBadgeTampilan">Terang • SFX On</span>
+              <span class="setting-hub-chevron">➔</span>
+            </div>
+          </button>
+
+          <!-- 4. Akun, Aktivasi & Akses -->
+          <button type="button" class="setting-hub-card" onclick="openSettingSubpage('akun')">
+            <div class="setting-hub-left">
+              <div class="setting-hub-icon">🔐</div>
+              <div class="setting-hub-info">
+                <div class="setting-hub-title">4. Akun, Aktivasi &amp; Akses</div>
+                <div class="setting-hub-desc">Nama panggilan anak, ID perangkat, status lisensi pembeli, dan kunci layar aktivasi.</div>
+              </div>
+            </div>
+            <div class="setting-hub-right">
+              <span class="badge badge-success" id="hubBadgeAkun">Aktif</span>
+              <span class="setting-hub-chevron">➔</span>
+            </div>
+          </button>
+
+          <!-- 5. Data, Penyimpanan & Reset -->
+          <button type="button" class="setting-hub-card" onclick="openSettingSubpage('data')">
+            <div class="setting-hub-left">
+              <div class="setting-hub-icon">💾</div>
+              <div class="setting-hub-info">
+                <div class="setting-hub-title">5. Data, Penyimpanan &amp; Reset</div>
+                <div class="setting-hub-desc">Status penyimpanan lokal (LocalStorage), export/import backup JSON, dan reset data.</div>
+              </div>
+            </div>
+            <div class="setting-hub-right">
+              <span class="badge badge-warn" id="hubBadgeData">Lokal</span>
+              <span class="setting-hub-chevron">➔</span>
+            </div>
+          </button>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🔐 Lisensi & Akses Pembeli</div>
-          <span class="badge badge-success" id="licenseStatusBadge">Aktif</span>
+      <!-- ==================== SUB-HALAMAN A: PENGATURAN MUROJAAH ==================== -->
+      <div id="settingSub-murojaah" class="setting-subpage">
+        <div class="setting-sub-header">
+          <button type="button" class="setting-back-btn" onclick="backToSettingHub()">← Kembali</button>
+          <div class="setting-sub-title">🎧 Pengaturan Murojaah</div>
+          <span class="setting-save-pill" id="saveStatus-murojaah">✓ Tersimpan</span>
         </div>
-        <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
-          ID Perangkat: <strong id="deviceIdText">-</strong><br/>
-          Status Aktivasi: <strong id="licenseDetailText">-</strong>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-soft btn-sm" onclick="lockDeviceLicense()">🔒 Kunci Ulang Layar Aktivasi</button>
+
+        <div class="card">
+          <div class="setting-group-card">
+            <div class="setting-group-title">🎙️ Audio Murojaah &amp; Qori' Muallim</div>
+            <div style="margin-bottom:10px;">
+              <label for="reciterSelect">Suara Qori' Anak / Muallim</label>
+              <select id="reciterSelect" onchange="saveSettingsFromQuick(); flashSettingSaved('murojaah'); updateSettingHubBadges();">
+                <option value="ar.minshawimujawwad">Al-Minshawi &amp; Murid Anak</option>
+                <option value="minshawi_child">Qori' Anak — Minshawi Child Repeat</option>
+                <option value="ar.husarymujawwad">Al-Husary Muallim (Tartil)</option>
+                <option value="ar.alafasy">Mishary Rashid Alafasy</option>
+              </select>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="repeatSelect">Pengulangan Ayat</label>
+                <select id="repeatSelect" onchange="flashSettingSaved('murojaah'); updateSettingHubBadges();">
+                  <option value="1">1x</option>
+                  <option value="3">3x</option>
+                  <option value="5">5x</option>
+                </select>
+              </div>
+              <div>
+                <label for="speedSelect">Kecepatan Bacaan</label>
+                <select id="speedSelect" onchange="updateAudioSpeed(); flashSettingSaved('murojaah'); updateSettingHubBadges();">
+                  <option value="0.85">0.85x (Pelan)</option>
+                  <option value="1" selected>1.0x (Normal)</option>
+                  <option value="1.15">1.15x (Cepat)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-group-card" style="margin-bottom:0;">
+            <div class="setting-group-title">📜 Pengaturan Mushaf &amp; Qori' Internasional</div>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div>
+                <label for="mushafViewMode">Mode Tampilan Mushaf</label>
+                <select id="mushafViewMode" onchange="onMushafViewModeChange(); flashSettingSaved('murojaah');">
+                  <option value="surah" selected>Per Surah (Ayat demi Ayat)</option>
+                  <option value="page">Per Halaman Mushaf (1–604)</option>
+                </select>
+              </div>
+              <div>
+                <label for="mushafTransSelect">Terjemahan Mushaf</label>
+                <select id="mushafTransSelect" onchange="renderMushafContent(); flashSettingSaved('murojaah');">
+                  <option value="yes" selected>Tampilkan</option>
+                  <option value="no">Sembunyikan</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label for="intlReciterSelect">Pemutar MP3 Qori' Internasional</label>
+              <select id="intlReciterSelect" onchange="onIntlReciterChange(); flashSettingSaved('murojaah');">
+                <option value="ar.alafasy" selected>Mishary Rashid Alafasy</option>
+                <option value="ar.abdurrahmaansudais">Abdurrahman As-Sudais</option>
+                <option value="ar.mahermuaiqly">Maher Al-Muaiqly</option>
+                <option value="ar.saoodshuraym">Sa'ud Ash-Shuraym</option>
+                <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+                <option value="ar.minshawi">Muhammad Siddiq Al-Minshawi</option>
+              </select>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="intlRepeatSelect">Pengulangan Tilawah</label>
+                <select id="intlRepeatSelect" onchange="flashSettingSaved('murojaah');">
+                  <option value="1" selected>1x per ayat</option>
+                  <option value="3">3x per ayat</option>
+                  <option value="loop">Ulang terus (Loop)</option>
+                </select>
+              </div>
+              <div>
+                <label for="intlSpeedSelect">Kecepatan Tilawah</label>
+                <select id="intlSpeedSelect" onchange="updateIntlAudioSpeed(); flashSettingSaved('murojaah');">
+                  <option value="0.85">0.85x (Pelan)</option>
+                  <option value="1" selected>1.0x (Normal)</option>
+                  <option value="1.15">1.15x (Cepat)</option>
+                </select>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">💾 Backup & Pemulihan Data (JSON)</div>
+      <!-- ==================== SUB-HALAMAN B: PENGATURAN PENILAIAN ORANG TUA ==================== -->
+      <div id="settingSub-penilaian" class="setting-subpage">
+        <div class="setting-sub-header">
+          <button type="button" class="setting-back-btn" onclick="backToSettingHub()">← Kembali</button>
+          <div class="setting-sub-title">👨‍👩‍👧 Penilaian Orang Tua</div>
+          <span class="setting-save-pill" id="saveStatus-penilaian">✓ Tersimpan</span>
         </div>
-        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0;">
-          Riwayat nilai dan peta hafalan tersimpan lokal di browser ini. Backup secara berkala agar aman saat ganti HP/browser.
-          <br/>Terakhir Backup: <strong id="lastBackupLabel">Belum pernah</strong>
-        </p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" onclick="exportBackupJson()">⬇️ Export Backup (.json)</button>
-          <label class="btn btn-soft btn-sm" style="margin:0; cursor:pointer;">
-            ⬆️ Import Backup (.json)
-            <input type="file" accept=".json" style="display:none;" onchange="handleImportFile(event)" />
-          </label>
-          <button class="btn btn-danger btn-sm" onclick="resetAllAppData()">🗑️ Reset Data</button>
+
+        <div class="card">
+          <div class="setting-group-card" style="margin-bottom:0;">
+            <div class="setting-group-title">🎙️ Mode &amp; Panel Koreksi Setoran</div>
+            <div style="margin-bottom:10px;">
+              <label for="evalModeSelect">Mode Penilaian Setoran</label>
+              <select id="evalModeSelect" onchange="recalculateCurrentAyahScore(); flashSettingSaved('penilaian'); updateSettingHubBadges();">
+                <option value="auto">Otomatis (Lafal + Tajwid + Kelancaran)</option>
+                <option value="hybrid" selected>Gabungan (Otomatis + Orang Tua)</option>
+                <option value="manual">Manual Orang Tua</option>
+              </select>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin:0 0 10px;">
+              Gunakan tombol di bawah untuk membuka atau menutup penggeser (slider) nilai koreksi orang tua di halaman Setoran.
+            </p>
+            <button type="button" class="btn btn-soft btn-sm btn-block" onclick="toggleParentEvalControls(); flashSettingSaved('penilaian');">
+              👨‍👩‍👧 Tampilkan / Sembunyikan Panel Koreksi Orang Tua
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SUB-HALAMAN C: TAMPILAN, TEMA & SUARA (SFX) ==================== -->
+      <div id="settingSub-tampilan" class="setting-subpage">
+        <div class="setting-sub-header">
+          <button type="button" class="setting-back-btn" onclick="backToSettingHub()">← Kembali</button>
+          <div class="setting-sub-title">🎨 Tampilan, Tema &amp; SFX</div>
+          <span class="setting-save-pill" id="saveStatus-tampilan">✓ Tersimpan</span>
+        </div>
+
+        <div class="card">
+          <div class="setting-group-card">
+            <div class="setting-group-title">🌓 Mode Layar &amp; Warna Aksen</div>
+            <div class="grid-2">
+              <div>
+                <label for="themeSelect">Tema Layar</label>
+                <select id="themeSelect" onchange="saveSettingsFromForm(); flashSettingSaved('tampilan');">
+                  <option value="light">☀️ Mode Terang</option>
+                  <option value="dark">🌙 Mode Gelap</option>
+                </select>
+              </div>
+              <div>
+                <label for="accentSelect">Warna Aksen</label>
+                <select id="accentSelect" onchange="saveSettingsFromForm(); flashSettingSaved('tampilan');">
+                  <option value="emerald">🌿 Hijau Zamrud</option>
+                  <option value="sky">🌊 Biru Langit</option>
+                  <option value="amber">🌟 Kuning Madu</option>
+                  <option value="violet">🍇 Ungu Ceria</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-group-card">
+            <div class="setting-group-title">📖 Ukuran Huruf &amp; Tampilan Bacaan</div>
+            <div style="margin-bottom:10px;">
+              <label for="arabicSizeSlider">Ukuran Huruf Arab Al-Qur'an: <strong id="arabicSizeLabel">30px</strong></label>
+              <input type="range" id="arabicSizeSlider" min="22" max="44" value="30" oninput="saveSettingsFromForm(); flashSettingSaved('tampilan');" />
+              <div class="arabic-text" style="background:var(--bg-card); padding:8px 12px; border-radius:12px; margin-top:6px; border:1px solid var(--border);">
+                الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="baseFontSelect">Ukuran Teks Aplikasi</label>
+                <select id="baseFontSelect" onchange="saveSettingsFromForm(); flashSettingSaved('tampilan');">
+                  <option value="14px">Kecil (14px)</option>
+                  <option value="15px" selected>Normal (15px)</option>
+                  <option value="17px">Besar (17px)</option>
+                </select>
+              </div>
+              <div>
+                <label for="showTranslationSelect">Tampilkan Terjemahan</label>
+                <select id="showTranslationSelect" onchange="saveSettingsFromForm(); flashSettingSaved('tampilan');">
+                  <option value="yes" selected>Ya, Tampilkan</option>
+                  <option value="no">Sembunyikan</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-group-card" style="margin-bottom:0;">
+            <div class="setting-group-title">🔊 Efek Suara Interaktif</div>
+            <label for="sfxEnabledSelect">Efek Suara Lucu &amp; Interaktif (Web Audio API)</label>
+            <select id="sfxEnabledSelect" onchange="saveSettingsFromForm(); flashSettingSaved('tampilan');">
+              <option value="on" selected>🔊 Aktif (Suara Ceria &amp; Lembut)</option>
+              <option value="off">🔇 Mode Hening (Matikan Efek Suara)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SUB-HALAMAN D: AKUN, AKTIVASI & AKSES ==================== -->
+      <div id="settingSub-akun" class="setting-subpage">
+        <div class="setting-sub-header">
+          <button type="button" class="setting-back-btn" onclick="backToSettingHub()">← Kembali</button>
+          <div class="setting-sub-title">🔐 Akun, Aktivasi &amp; Akses</div>
+          <span class="setting-save-pill" id="saveStatus-akun">✓ Tersimpan</span>
+        </div>
+
+        <div class="card">
+          <div class="setting-group-card">
+            <div class="setting-group-title">👤 Profil Anak</div>
+            <div>
+              <label for="childNameInput">Nama Panggilan Anak</label>
+              <input type="text" id="childNameInput" placeholder="Contoh: Aisyah / Rayyan" onchange="saveSettingsFromForm(); flashSettingSaved('akun');" />
+            </div>
+          </div>
+
+          <div class="setting-group-card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <div class="setting-group-title" style="margin-bottom:0;">🔑 Lisensi &amp; Akses Pembeli</div>
+              <span class="badge badge-success" id="licenseStatusBadge">Aktif</span>
+            </div>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+              ID Perangkat: <strong id="deviceIdText">-</strong><br/>
+              Status Aktivasi: <strong id="licenseDetailText">-</strong>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="lockDeviceLicense(); updateSettingHubBadges();">🔒 Kunci Ulang Layar Aktivasi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SUB-HALAMAN E: DATA, PENYIMPANAN & RESET ==================== -->
+      <div id="settingSub-data" class="setting-subpage">
+        <div class="setting-sub-header">
+          <button type="button" class="setting-back-btn" onclick="backToSettingHub()">← Kembali</button>
+          <div class="setting-sub-title">💾 Data, Penyimpanan &amp; Reset</div>
+          <span class="setting-save-pill" id="saveStatus-data">✓ Lokal</span>
+        </div>
+
+        <div class="card">
+          <div class="setting-group-card">
+            <div class="setting-group-title">📦 Ringkasan Penyimpanan Lokal (LocalStorage)</div>
+            <div style="font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
+              Ayat Dihafal: <strong id="storageMemCountLabel">0 ayat</strong><br/>
+              Riwayat Setoran: <strong id="storageHistoryCountLabel">0 sesi</strong><br/>
+              Ukuran Data Browser: <strong id="storageSizeLabel">0 KB</strong><br/>
+              Terakhir Backup: <strong id="lastBackupLabel">Belum pernah</strong>
+            </div>
+          </div>
+
+          <div class="setting-group-card" style="margin-bottom:0;">
+            <div class="setting-group-title">🛠️ Cadangkan, Pulihkan &amp; Reset</div>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0;">
+              Riwayat nilai dan peta hafalan tersimpan lokal di browser ini. Backup secara berkala agar aman saat ganti HP/browser.
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="exportBackupJson(); updateSettingHubBadges();">⬇️ Export Backup (.json)</button>
+              <label class="btn btn-soft btn-sm" style="margin:0; cursor:pointer;">
+                ⬆️ Import Backup (.json)
+                <input type="file" accept=".json" style="display:none;" onchange="handleImportFile(event)" />
+              </label>
+              <button type="button" class="btn btn-danger btn-sm" onclick="resetAllAppData()">🗑️ Reset Data</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2522,6 +2832,7 @@
 
       renderMascotSvg();
       updateTopStats();
+      if (typeof updateSettingHubBadges === 'function') updateSettingHubBadges();
     }
 
     function saveSettingsFromForm() {
@@ -2630,6 +2941,7 @@
       if (tabName === "latihan") initGameRound();
       if (tabName === "setoran") initSetoranView();
       if (tabName === "nilai") renderNilaiAndMap();
+      if (tabName === "setting" && typeof backToSettingHub === "function") backToSettingHub(true);
     }
 
     function closeModal(id) {
@@ -2995,6 +3307,10 @@
         fetchMushafPage(mushafPageNum || 1);
       } else {
         fetchMushafSurah(mushafSurahNum || 1);
+      }
+      if (document.getElementById("tab-setting").classList.contains("active")) {
+        playSfx("pop");
+        showToast(isPage ? "📜 Mode Mushaf diatur ke Per Halaman (1–604)" : "📜 Mode Mushaf diatur ke Per Surah");
       }
     }
 
@@ -5097,6 +5413,100 @@
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
+    }
+
+    // === NAVIGASI HUB & SUB-HALAMAN SETTING ===
+    let activeSettingSubpage = null;
+
+    function openSettingSubpage(subKey) {
+      activeSettingSubpage = subKey;
+      const hub = document.getElementById("settingHubMain");
+      if (hub) hub.style.display = "none";
+
+      document.querySelectorAll(".setting-subpage").forEach(el => {
+        el.classList.remove("active");
+      });
+
+      const target = document.getElementById("settingSub-" + subKey);
+      if (target) {
+        target.classList.add("active");
+      }
+
+      if (subKey === "data") {
+        updateLocalStorageStats();
+      }
+      playSfx("pop");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToSettingHub(silent = false) {
+      activeSettingSubpage = null;
+      document.querySelectorAll(".setting-subpage").forEach(el => {
+        el.classList.remove("active");
+      });
+      const hub = document.getElementById("settingHubMain");
+      if (hub) hub.style.display = "block";
+      updateSettingHubBadges();
+      if (!silent) playSfx("pop");
+    }
+
+    function flashSettingSaved(subKey) {
+      const pill = document.getElementById("saveStatus-" + subKey);
+      if (!pill) return;
+      pill.textContent = "⏳ Menyimpan...";
+      clearTimeout(pill._timer);
+      pill._timer = setTimeout(() => {
+        pill.textContent = "✓ Tersimpan";
+      }, 450);
+    }
+
+    function updateLocalStorageStats() {
+      try {
+        const memCount = Object.values(appState.memorizedMap || {}).filter(Boolean).length;
+        const histCount = Array.isArray(appState.history) ? appState.history.length : 0;
+        const rawStr = safeGetStorage(STORAGE_KEY) || "";
+        const kb = (new Blob([rawStr]).size / 1024).toFixed(1);
+
+        const memEl = document.getElementById("storageMemCountLabel");
+        const histEl = document.getElementById("storageHistoryCountLabel");
+        const sizeEl = document.getElementById("storageSizeLabel");
+        if (memEl) memEl.textContent = `${memCount} ayat`;
+        if (histEl) histEl.textContent = `${histCount} sesi`;
+        if (sizeEl) sizeEl.textContent = `${kb} KB`;
+      } catch (e) {}
+    }
+
+    function updateSettingHubBadges() {
+      const s = appState.settings || {};
+      const childBadge = document.getElementById("settingHubChildBadge");
+      if (childBadge) {
+        childBadge.textContent = s.childName ? `👤 ${s.childName}` : "Sahabat Qur'an";
+      }
+
+      const speedVal = document.getElementById("speedSelect") ? document.getElementById("speedSelect").value : "1";
+      const repeatVal = document.getElementById("repeatSelect") ? document.getElementById("repeatSelect").value : "1";
+      const bMurojaah = document.getElementById("hubBadgeMurojaah");
+      if (bMurojaah) bMurojaah.textContent = `${speedVal}x • ${repeatVal}x`;
+
+      const evalVal = document.getElementById("evalModeSelect") ? document.getElementById("evalModeSelect").value : "hybrid";
+      const evalLabelMap = { auto: "Otomatis", hybrid: "Gabungan", manual: "Manual" };
+      const bPenilaian = document.getElementById("hubBadgePenilaian");
+      if (bPenilaian) bPenilaian.textContent = evalLabelMap[evalVal] || "Gabungan";
+
+      const themeTxt = (s.theme === "dark") ? "Gelap" : "Terang";
+      const sfxTxt = (s.sfxEnabled === "off") ? "Hening" : "SFX On";
+      const bTampilan = document.getElementById("hubBadgeTampilan");
+      if (bTampilan) bTampilan.textContent = `${themeTxt} • ${sfxTxt}`;
+
+      const licBadge = document.getElementById("licenseStatusBadge");
+      const bAkun = document.getElementById("hubBadgeAkun");
+      if (bAkun && licBadge) bAkun.textContent = licBadge.textContent || "Aktif";
+
+      const bData = document.getElementById("hubBadgeData");
+      if (bData) {
+        bData.textContent = appState.lastBackupAt ? "Ter-backup" : "Lokal";
+      }
+      updateLocalStorageStats();
     }
   </script>
 </body>
