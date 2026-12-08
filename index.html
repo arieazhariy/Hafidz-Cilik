@@ -1972,7 +1972,7 @@
             <div class="grid-2">
               <div>
                 <label for="repeatSelect">Pengulangan Ayat</label>
-                <select id="repeatSelect" onchange="flashSettingSaved('murojaah'); updateSettingHubBadges();">
+                <select id="repeatSelect" onchange="appState.settings.repeatCount = this.value; saveData(); flashSettingSaved('murojaah'); updateSettingHubBadges();">
                   <option value="1">1x</option>
                   <option value="3">3x</option>
                   <option value="5">5x</option>
@@ -1980,7 +1980,7 @@
               </div>
               <div>
                 <label for="speedSelect">Kecepatan Bacaan</label>
-                <select id="speedSelect" onchange="updateAudioSpeed(); flashSettingSaved('murojaah'); updateSettingHubBadges();">
+                <select id="speedSelect" onchange="appState.settings.audioSpeed = this.value; saveData(); updateAudioSpeed(); flashSettingSaved('murojaah'); updateSettingHubBadges();">
                   <option value="0.85">0.85x (Pelan)</option>
                   <option value="1" selected>1.0x (Normal)</option>
                   <option value="1.15">1.15x (Cepat)</option>
@@ -2001,7 +2001,7 @@
               </div>
               <div>
                 <label for="mushafTransSelect">Terjemahan Mushaf</label>
-                <select id="mushafTransSelect" onchange="renderMushafContent(); flashSettingSaved('murojaah');">
+                <select id="mushafTransSelect" onchange="appState.settings.mushafTranslation = this.value; saveData(); renderMushafContent(); flashSettingSaved('murojaah');">
                   <option value="yes" selected>Tampilkan</option>
                   <option value="no">Sembunyikan</option>
                 </select>
@@ -2021,7 +2021,7 @@
             <div class="grid-2">
               <div>
                 <label for="intlRepeatSelect">Pengulangan Tilawah</label>
-                <select id="intlRepeatSelect" onchange="flashSettingSaved('murojaah');">
+                <select id="intlRepeatSelect" onchange="appState.settings.intlRepeat = this.value; saveData(); flashSettingSaved('murojaah');">
                   <option value="1" selected>1x per ayat</option>
                   <option value="3">3x per ayat</option>
                   <option value="loop">Ulang terus (Loop)</option>
@@ -2029,7 +2029,7 @@
               </div>
               <div>
                 <label for="intlSpeedSelect">Kecepatan Tilawah</label>
-                <select id="intlSpeedSelect" onchange="updateIntlAudioSpeed(); flashSettingSaved('murojaah');">
+                <select id="intlSpeedSelect" onchange="appState.settings.intlSpeed = this.value; saveData(); updateIntlAudioSpeed(); flashSettingSaved('murojaah');">
                   <option value="0.85">0.85x (Pelan)</option>
                   <option value="1" selected>1.0x (Normal)</option>
                   <option value="1.15">1.15x (Cepat)</option>
@@ -2053,7 +2053,7 @@
             <div class="setting-group-title">🎙️ Mode &amp; Panel Koreksi Setoran</div>
             <div style="margin-bottom:10px;">
               <label for="evalModeSelect">Mode Penilaian Setoran</label>
-              <select id="evalModeSelect" onchange="recalculateCurrentAyahScore(); flashSettingSaved('penilaian'); updateSettingHubBadges();">
+              <select id="evalModeSelect" onchange="appState.settings.evalMode = this.value; saveData(); recalculateCurrentAyahScore(); flashSettingSaved('penilaian'); updateSettingHubBadges();">
                 <option value="auto">Otomatis (Lafal + Tajwid + Kelancaran)</option>
                 <option value="hybrid" selected>Gabungan (Otomatis + Orang Tua)</option>
                 <option value="manual">Manual Orang Tua</option>
@@ -2625,7 +2625,17 @@
         showTranslation: "yes",
         sfxEnabled: "on",
         reciter: "ar.minshawimujawwad",
-        intlReciter: "ar.alafasy"
+        repeatCount: "1",
+        audioSpeed: "1",
+        mushafViewMode: "surah",
+        mushafSurahNum: 1,
+        mushafPageNum: 1,
+        mushafTranslation: "yes",
+        intlReciter: "ar.alafasy",
+        intlRepeat: "1",
+        intlSpeed: "1",
+        evalMode: "hybrid",
+        parentScore: 85
       }
     };
 
@@ -2793,6 +2803,10 @@
             memorizedMap: parsed.memorizedMap || {},
             history: Array.isArray(parsed.history) ? parsed.history : []
           };
+          const s = appState.settings || {};
+          mushafViewMode = (s.mushafViewMode === "page") ? "page" : "surah";
+          mushafSurahNum = Math.max(1, Math.min(114, parseInt(s.mushafSurahNum, 10) || 1));
+          mushafPageNum = Math.max(1, Math.min(604, parseInt(s.mushafPageNum, 10) || 1));
         }
       } catch (e) {
         console.warn("Memuat state default:", e);
@@ -2821,8 +2835,52 @@
       if (document.getElementById("sfxEnabledSelect")) document.getElementById("sfxEnabledSelect").value = s.sfxEnabled || "on";
       renderDailyGoalWidget();
       document.getElementById("reciterSelect").value = s.reciter || "ar.minshawimujawwad";
+      if (document.getElementById("repeatSelect")) {
+        document.getElementById("repeatSelect").value = s.repeatCount || "1";
+      }
+      if (document.getElementById("speedSelect")) {
+        document.getElementById("speedSelect").value = s.audioSpeed || "1";
+      }
+      if (document.getElementById("mushafViewMode")) {
+        mushafViewMode = (s.mushafViewMode === "page") ? "page" : "surah";
+        document.getElementById("mushafViewMode").value = mushafViewMode;
+        const isPage = mushafViewMode === "page";
+        if (document.getElementById("mushafSurahNavRow")) {
+          document.getElementById("mushafSurahNavRow").style.display = isPage ? "none" : "block";
+        }
+        if (document.getElementById("mushafPageNavRow")) {
+          document.getElementById("mushafPageNavRow").style.display = isPage ? "block" : "none";
+        }
+      }
+      mushafSurahNum = Math.max(1, Math.min(114, parseInt(s.mushafSurahNum, 10) || 1));
+      mushafPageNum = Math.max(1, Math.min(604, parseInt(s.mushafPageNum, 10) || 1));
+      if (document.getElementById("mushafSurahSelect")) {
+        document.getElementById("mushafSurahSelect").value = String(mushafSurahNum);
+      }
+      if (document.getElementById("mushafPageInput")) {
+        document.getElementById("mushafPageInput").value = String(mushafPageNum);
+      }
+      if (document.getElementById("mushafTransSelect")) {
+        document.getElementById("mushafTransSelect").value = s.mushafTranslation || "yes";
+      }
       if (document.getElementById("intlReciterSelect")) {
         document.getElementById("intlReciterSelect").value = s.intlReciter || "ar.alafasy";
+      }
+      if (document.getElementById("intlRepeatSelect")) {
+        document.getElementById("intlRepeatSelect").value = s.intlRepeat || "1";
+      }
+      if (document.getElementById("intlSpeedSelect")) {
+        document.getElementById("intlSpeedSelect").value = s.intlSpeed || "1";
+      }
+      if (document.getElementById("evalModeSelect")) {
+        document.getElementById("evalModeSelect").value = s.evalMode || "hybrid";
+      }
+      if (document.getElementById("parentScoreSlider")) {
+        const pScore = Math.max(40, Math.min(100, parseInt(s.parentScore, 10) || 85));
+        document.getElementById("parentScoreSlider").value = String(pScore);
+        if (document.getElementById("parentScoreDisplay")) {
+          document.getElementById("parentScoreDisplay").textContent = String(pScore);
+        }
       }
 
       const name = s.childName ? s.childName : "Sahabat Qur'an";
@@ -3300,6 +3358,8 @@
     function onMushafViewModeChange() {
       stopIntlAudio();
       mushafViewMode = document.getElementById("mushafViewMode").value;
+      appState.settings.mushafViewMode = mushafViewMode;
+      saveData();
       const isPage = mushafViewMode === "page";
       document.getElementById("mushafSurahNavRow").style.display = isPage ? "none" : "block";
       document.getElementById("mushafPageNavRow").style.display = isPage ? "block" : "none";
@@ -3330,6 +3390,8 @@
     function onMushafSurahChange() {
       stopIntlAudio();
       mushafSurahNum = parseInt(document.getElementById("mushafSurahSelect").value, 10) || 1;
+      appState.settings.mushafSurahNum = mushafSurahNum;
+      saveData();
       fetchMushafSurah(mushafSurahNum);
     }
 
@@ -3344,6 +3406,8 @@
       stopIntlAudio();
       const p = Math.max(1, Math.min(604, parseInt(document.getElementById("mushafPageInput").value, 10) || 1));
       mushafPageNum = p;
+      appState.settings.mushafPageNum = mushafPageNum;
+      saveData();
       document.getElementById("mushafPageInput").value = String(p);
       fetchMushafPage(p);
     }
@@ -4435,6 +4499,8 @@
     function onParentSliderChange() {
       const val = parseInt(document.getElementById("parentScoreSlider").value, 10) || 85;
       document.getElementById("parentScoreDisplay").textContent = val;
+      appState.settings.parentScore = val;
+      saveData();
       recalculateCurrentAyahScore();
     }
 
